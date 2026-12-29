@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Somnia, un catalogo di sogni</title>
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@600&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--nero:#180426;--viola:#5e45a3;--lilla:#dfcdf3;--bianco:#f5f4ff;--linea:#cfc6e4}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bianco);color:var(--nero);font:18px/1.6 Satoshi,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Clash Display",Satoshi,system-ui,sans-serif;font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5.2vw,62px)}
+h2{font-size:clamp(28px,3.4vw,42px);margin-bottom:.5em}
+h3{font-size:21px;font-weight:700;line-height:1.25;margin:0 0 .3em}
+p{margin:0 0 1em;max-width:64ch}
+img{display:block;width:100%;height:auto;border-radius:10px}
+figure{margin:0}
+.band{padding:clamp(44px,6vw,88px) max(5vw,18px)}
+.in{max-width:1180px;margin:auto}
+.apre{background:var(--nero);color:var(--bianco);padding-bottom:0}
+.apre p{font-size:20px;margin-top:20px}
+.apre img{margin-top:36px;border-radius:10px 10px 0 0}
+.lilla{background:var(--lilla)}
+.band:not(.lilla):not(.apre)+.band:not(.lilla){padding-top:0}
+.due{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:start}
+.centro{align-items:center}
+.tre{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:28px}
+.tre>div{border-top:3px solid var(--viola);padding-top:16px}
+.tre p{margin:0}
+dl{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin:0;padding-bottom:36px;border-bottom:1px solid var(--linea)}
+dt{font-size:15px}
+dd{margin:2px 0 0;font-weight:700;line-height:1.45}
+.fila{display:grid;gap:28px;margin-top:28px;align-items:start}
+.fila figure{display:grid;grid-template-rows:subgrid;grid-row:span 2;row-gap:14px}
+figcaption{font-size:16px;line-height:1.45}
+.fasi{grid-template-columns:1280fr 1280fr 402fr}
+.pagine{grid-template-columns:repeat(4,1fr)}
+footer{font-size:15px;padding:28px max(5vw,18px)}
+@media(max-width:760px){.due,.tre{grid-template-columns:1fr}dl,.pagine{grid-template-columns:1fr 1fr}.pagine{row-gap:44px}.fila{column-gap:14px}.fasi{grid-template-columns:1fr 1fr}.fasi figure:last-child{grid-column:1/-1;max-width:62%;margin-top:24px}}
+.casa{max-width:1180px;margin:0 auto 40px;font-size:16px}.casa a{color:inherit;text-underline-offset:4px}
+</style>
+</head>
+<body>
+
+<header class="band apre">
+<nav class="casa"><a href="../index.html">← Tutti i progetti</a></nav>
+<div class="in">
+<h1>Somnia: scegliere un sogno come si sceglie un film</h1>
+<p>Il sito di un servizio immaginario del 2050: un catalogo di sogni e una mascherina per viverli durante la notte.</p>
+<img src="img/hero.jpg" width="1280" height="832" alt="Apertura della home di Somnia, con il titolo Stanotte, scegli il tuo sogno">
+</div></header>
+
+<section class="band"><div class="in"><dl>
+<div><dt>Contesto</dt><dd>Corso di Comunicazione Visiva e Design delle Interfacce, TTC, Milano-Bicocca</dd></div>
+<div><dt>Team</dt><dd>5 persone</dd></div>
+<div><dt>Strumenti</dt><dd>Figma, HTML, Tailwind CSS, daisyUI</dd></div>
+<div><dt>Stato</dt><dd>Mockup desktop e mobile, sito in sviluppo</dd></div>
+</dl></div></section>
+
+<section class="band"><div class="in due">
+<div>
+<h2>Il punto di partenza</h2>
+<p>Un prodotto che non esiste non ha regole già note. Il sito deve spiegare cosa fa la mascherina, convincere che sia sicura e rendere semplice la scelta di un sogno.</p>
+<p>Per questo abbiamo usato una forma familiare, quella dei servizi di streaming, per raccontare qualcosa di nuovo.</p>
+</div>
+<div>
+<h2>Il mio ruolo</h2>
+<p>Abbiamo svolto insieme ogni fase del design: moodboard, personas, wireframe, design system e mockup per desktop e mobile.</p>
+<p>Nel codice ho impostato la base del sito: colori e caratteri del design system, pulsanti, intestazione e menu per il telefono.</p>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Per chi l'abbiamo pensato</h2>
+<p>Abbiamo immaginato tre persone del 2050, con un rapporto diverso con il sonno.</p>
+<div class="tre">
+<div><h3>Michele, 23 anni</h3><p>Studia e si allena fino a tardi. Fatica ad addormentarsi e a recuperare.</p></div>
+<div><h3>Emma, 16 anni</h3><p>È creativa e ha incubi ricorrenti. Vuole notti serene senza rinunciare alla fantasia.</p></div>
+<div><h3>Sara, 63 anni</h3><p>Viaggia spesso per lavoro. Vuole usare quel tempo per riposare davvero.</p></div>
+</div>
+</div></section>
+
+<section class="band lilla"><div class="in">
+<h2>Dal wireframe al mockup</h2>
+<p>La pagina Catalogo nelle sue fasi. La struttura è rimasta quasi la stessa: un sogno in evidenza, le categorie e le file da scorrere.</p>
+<div class="fila fasi">
+<figure><figcaption>Wireframe</figcaption><img src="img/catalogo-wireframe.jpg" width="1280" height="3835" alt="Wireframe della pagina Catalogo"></figure>
+<figure><figcaption>Mockup desktop</figcaption><img src="img/p-catalogo.jpg" width="1280" height="3381" alt="Mockup desktop della pagina Catalogo"></figure>
+<figure><figcaption>Mobile</figcaption><img src="img/catalogo-mobile.jpg" width="402" height="3009" alt="Mockup mobile della pagina Catalogo"></figure>
+</div>
+</div></section>
+
+<section class="band"><div class="in due centro">
+<div>
+<h2>Sapere cosa si sta per sognare</h2>
+<p>Un sogno coinvolge più di un film, perché lo si vive dall'interno. Prima di iniziare, la scheda mostra l'età consigliata, il punto di vista, la possibilità di sognare insieme e un avviso sui contenuti.</p>
+<p>L'avviso spiega anche cosa non c'è, per esempio scene violente, così chi è sensibile a un tema può decidere con calma.</p>
+</div>
+<img src="img/scheda-sogno.jpg" width="951" height="859" alt="Scheda del sogno Oltre l'orizzonte, con etichette e avviso sui contenuti">
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Cosa abbiamo cambiato lungo la strada</h2>
+<div class="tre">
+<div><h3>Da mercato a catalogo</h3><p>All'inizio gli utenti vendevano i propri sogni. Siamo passati a un catalogo in abbonamento, più semplice da capire.</p></div>
+<div><h3>Nessuna lettura dei pensieri</h3><p>La prima idea di mascherina registrava i sogni. Ora non legge né registra i pensieri, e la home lo dice subito.</p></div>
+<div><h3>Un solo pubblico</h3><p>Abbiamo tolto la mascherina e la pagina per bambini, per concentrarci su un'offerta chiara.</p></div>
+</div>
+</div></section>
+
+<section class="band lilla"><div class="in">
+<h2>Le altre pagine</h2>
+<div class="fila pagine">
+<figure><figcaption><h3>Home</h3>La notte raccontata in cinque passi, dalla scelta al risveglio.</figcaption><img src="img/p-home.jpg" width="1280" height="4949" alt="Pagina Home completa"></figure>
+<figure><figcaption><h3>Prodotto</h3>Come funziona la mascherina e il confronto tra i due modelli.</figcaption><img src="img/p-prodotto.jpg" width="1280" height="4621" alt="Pagina Prodotto completa"></figure>
+<figure><figcaption><h3>Abbonamenti</h3>Tre piani e una tabella per confrontarli.</figcaption><img src="img/p-abbonamenti.jpg" width="1280" height="3485" alt="Pagina Abbonamenti completa"></figure>
+<figure><figcaption><h3>Supporto</h3>Risposte per categoria e guide passo passo.</figcaption><img src="img/p-supporto.jpg" width="1280" height="2286" alt="Pagina Supporto completa"></figure>
+</div>
+</div></section>
+
+<section class="band"><div class="in due">
+<div>
+<h2>Dal design system al codice</h2>
+<p>Colori, caratteri, pulsanti, etichette, intestazione e piè di pagina sono definiti una volta in Figma. Nel codice hanno gli stessi valori, così le pagine restano coerenti.</p>
+</div>
+<div>
+<h2>A che punto siamo</h2>
+<p>I mockup coprono le cinque pagine su desktop e mobile. Il sito è in costruzione: la base e l'intestazione sono pronte, le pagine sono il prossimo passo.</p>
+</div>
+</div></section>
+
+<footer>Progetto universitario. Somnia è un servizio immaginario.</footer>
+</body>
+</html>

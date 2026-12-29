@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 380" role="img" aria-label="Schema: dal vetro si vede solo il fronte della confezione, gli ingredienti sono sul retro" font-family="Schibsted Grotesk,system-ui,sans-serif">
+<rect x="10" y="20" width="236" height="290" rx="10" fill="#234853" stroke="#6f8b92" stroke-width="2"/>
+<rect x="78" y="62" width="100" height="150" rx="6" fill="#eef2f1"/>
+<rect x="94" y="88" width="68" height="16" rx="3" fill="#17313a"/><circle cx="128" cy="150" r="26" fill="#f4bf3a"/>
+<path d="M58 226h140" stroke="#6f8b92" stroke-width="5" stroke-linecap="round"/>
+<path d="M30 200L100 40M50 214L130 40" stroke="#eef2f1" stroke-opacity=".25" stroke-width="7"/>
+<text x="128" y="276" text-anchor="middle" fill="#eef2f1" font-size="19" font-weight="600">1,20 €</text>
+<text x="128" y="346" text-anchor="middle" fill="#eef2f1" font-size="19">Prima di pagare</text>
+<path d="M258 165h22m-8-8l8 8-8 8" fill="none" stroke="#f4bf3a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="312" y="42" width="160" height="240" rx="8" fill="#eef2f1"/>
+<text x="330" y="76" fill="#17313a" font-size="18" font-weight="600">Ingredienti</text>
+<g fill="#8fa3a6"><rect x="330" y="92" width="124" height="8" rx="4"/><rect x="330" y="110" width="104" height="8" rx="4"/><rect x="330" y="128" width="118" height="8" rx="4"/></g>
+<rect x="324" y="152" width="136" height="60" rx="5" fill="#f4bf3a"/>
+<text x="334" y="177" fill="#17313a" font-size="16">Può contenere</text><text x="334" y="199" fill="#17313a" font-size="16">tracce di…</text>
+<g fill="#8fa3a6"><rect x="330" y="230" width="112" height="8" rx="4"/><rect x="330" y="248" width="80" height="8" rx="4"/></g>
+<text x="392" y="346" text-anchor="middle" fill="#eef2f1" font-size="19">Dopo aver pagato</text>
+</svg>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Face to Face with Life</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--chiaro:#edeedd;--scuro:#24211d;--arancio:#ee8a54;--ruggine:#a8431a;--linea:#c3c4ad}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--chiaro);color:var(--scuro);font:17px/1.6 "Open Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,5.6vw,66px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.5vw,42px);font-weight:800;letter-spacing:-.01em;margin-bottom:.5em}
+h3{font-size:21px;font-weight:700;margin-bottom:.35em}
+p{margin:0 0 1em;max-width:66ch}
+.band{padding:clamp(44px,6vw,88px) max(5vw,18px)}
+.in{max-width:1180px;margin:auto}
+.scuro{background:var(--scuro);color:var(--chiaro)}
+.band:not(.scuro)+.band:not(.scuro){padding-top:0}
+.due{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:center}
+.alto{align-items:start}
+.apre .testo p{font-size:19px;margin-top:20px}
+.voci{margin:0;display:grid;gap:12px}
+.voci p{margin:0;padding:13px 18px;border-radius:18px;max-width:84%;font-size:16px;line-height:1.45}
+.voci span{display:block;font-size:13px;margin-bottom:2px}
+.b{background:#423c35;border-bottom-left-radius:4px!important;justify-self:start}
+.u{background:var(--arancio);color:var(--scuro);border-bottom-right-radius:4px!important;justify-self:end}
+.voci figcaption{font-size:14px;margin-top:4px}
+.attesa{display:flex;align-items:center;gap:14px;justify-self:stretch;font-size:14px;color:var(--arancio)}
+.attesa::before,.attesa::after{content:"";flex:1;border-top:2px dotted}
+dl{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin:0;padding-bottom:36px;border-bottom:1px solid var(--linea)}
+dt{font-size:14px}
+dd{margin:2px 0 0;font-weight:600}
+.imbuto{display:grid;grid-template-columns:165fr 100fr 60fr;gap:6px;margin:28px 0 36px}
+.imbuto div{background:#d9dbc0;padding:18px 16px;border-radius:6px;font-size:15px;line-height:1.35}
+.imbuto b{display:block;font:800 clamp(30px,4vw,46px)/1 "Bricolage Grotesque",system-ui,sans-serif;margin-bottom:6px}
+.imbuto div:last-child{background:var(--ruggine);color:#fff}
+.tre{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:28px}
+.tre>div{border-top:3px solid var(--arancio);padding-top:16px}
+.tre p{margin:0}
+table{width:100%;border-collapse:collapse;margin-top:24px}
+th,td{text-align:left;vertical-align:top;padding:18px 24px 18px 0;border-bottom:1px solid var(--linea)}
+thead th{font-size:14px;font-weight:600;padding:8px 24px 8px 0}
+tbody th{font:700 19px/1.25 "Bricolage Grotesque",system-ui,sans-serif;width:32%}
+td:last-child{width:19%;font-weight:600;padding-right:0}
+.fatto{color:var(--ruggine)}
+footer{font-size:14px;padding:28px max(5vw,18px)}
+@media(max-width:760px){.due,.tre{grid-template-columns:1fr}dl{grid-template-columns:1fr 1fr}.imbuto{grid-template-columns:1fr}.imbuto div:nth-child(2){margin-right:20%}.imbuto div:nth-child(3){margin-right:40%}
+thead{display:none}tr{display:block;padding:18px 0;border-bottom:1px solid var(--linea)}tbody th,td,td:last-child{display:block;width:auto;padding:0 0 6px;border:0}}
+.casa{max-width:1180px;margin:0 auto 40px;font-size:16px}.casa a{color:inherit;text-underline-offset:4px}
+</style>
+</head>
+<body>
+
+<header class="band scuro apre">
+<nav class="casa"><a href="../index.html">← Tutti i progetti</a></nav>
+<div class="in due">
+<div class="testo">
+<h1>Allenarsi a ordinare un caffè</h1>
+<p>Face to Face with Life è un'esperienza in realtà virtuale per chi vive con ansia le conversazioni di tutti i giorni.</p>
+</div>
+<figure class="voci">
+<p class="b"><span>Barista</span>Buongiorno! Sa già cosa desidera o preferisce dare un'occhiata al menù qui davanti?</p>
+<div class="attesa">il barista aspetta</div>
+<p class="u"><span>Utente</span>Buongiorno… Vorrei un cappuccino e un cornetto vuoto, per favore.</p>
+<p class="b"><span>Barista</span>Purtroppo i cornetti vuoti li abbiamo appena finiti.</p>
+<figcaption>Dal copione della caffetteria, livello facile.</figcaption>
+</figure>
+</div></header>
+
+<section class="band"><div class="in"><dl>
+<div><dt>Contesto</dt><dd>Corso di Inclusive Multimodal Interaction, TTC, Milano-Bicocca</dd></div>
+<div><dt>Team</dt><dd>3 persone</dd></div>
+<div><dt>Strumenti</dt><dd>Unity, Meta Quest, Google Gemini, Azure</dd></div>
+<div><dt>Stato</dt><dd>In corso: prima conversazione funzionante in Unity</dd></div>
+</dl></div></section>
+
+<section class="band"><div class="in due alto">
+<div>
+<h2>Il problema</h2>
+<p>Ordinare al bar, chiedere un'informazione alla fermata, parlare con un commesso: per chi soffre di ansia sociale possono essere prove faticose.</p>
+<p>Volevamo un posto dove esercitarsi per gradi, con la possibilità di fermarsi in qualsiasi momento e senza sentirsi giudicati.</p>
+</div>
+<div>
+<h2>Il mio ruolo</h2>
+<p>Abbiamo definito insieme ricerca, bisogni e struttura dell'esperienza. Io mi occupo dello sviluppo in Unity: l'ascolto della voce, il dialogo con l'AI e il comportamento del barista.</p>
+<p>Le mie colleghe curano soprattutto i copioni e il carattere dei personaggi.</p>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Cosa mancava negli studi</h2>
+<p>Siamo partiti da una revisione della letteratura su ansia sociale, realtà virtuale e agenti conversazionali.</p>
+<div class="imbuto">
+<div><b>165</b>articoli trovati su Scopus</div>
+<div><b>100</b>dal 2022 in poi</div>
+<div><b>16</b>analizzati nel dettaglio</div>
+</div>
+<div class="due alto">
+<p>Quasi tutte le soluzioni usavano o un chatbot fuori dalla realtà virtuale, o una scena virtuale con un copione fisso. Le chiacchiere spontanee e gli imprevisti restavano fuori.</p>
+<p>Gli studi suggerivano anche sessioni brevi, una pausa sempre disponibile e un momento finale per riflettere. Sono diventati i punti fermi del progetto.</p>
+</div>
+</div></section>
+
+<section class="band scuro"><div class="in">
+<h2>Una sessione in tre momenti</h2>
+<p>Al massimo 15-20 minuti, a mani libere e senza controller.</p>
+<div class="tre">
+<div><h3>Prima: un luogo tranquillo</h3><p>Si sceglie l'aspetto del coach, una persona o una sfera luminosa, poi lo scenario e il livello. Il coach affida un piccolo obiettivo.</p></div>
+<div><h3>Durante: la conversazione</h3><p>Si parla con il barista, che può introdurre un imprevisto, come un cornetto finito. Il coach resta in silenzio.</p></div>
+<div><h3>Dopo: i punti di forza</h3><p>Si torna nel luogo tranquillo e si vede cosa è andato bene. Con il coach si approfondisce solo se lo si desidera.</p></div>
+</div>
+<p style="margin:36px 0 0">Gli scenari previsti sono bar, fermata dell'autobus e negozio. Al livello facile si parla con una sola persona, a quello difficile ce ne sono altre intorno.</p>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Scelte pensate per chi è in ansia</h2>
+<p>In una conversazione vocale anche i tempi e gli errori fanno parte dell'interfaccia.</p>
+<table>
+<thead><tr><th scope="col">Scelta</th><th scope="col">Perché</th><th scope="col">Stato</th></tr></thead>
+<tbody>
+<tr><th scope="row">Aspettare 1,3 secondi</th><td>Il sistema non considera finita la frase alla prima pausa, così chi esita non viene interrotto.</td><td class="fatto">Nel prototipo</td></tr>
+<tr><th scope="row">Accettare anche solo un "sì"</th><td>Una risposta breve è una risposta valida e non va scartata come rumore.</td><td class="fatto">Nel prototipo</td></tr>
+<tr><th scope="row">Aiutare senza insistere</th><td>Dopo qualche secondo di silenzio il barista offre un aiuto, al massimo una volta per ogni passaggio.</td><td class="fatto">Nel prototipo</td></tr>
+<tr><th scope="row">Non dare la colpa all'utente</th><td>Se la rete non risponde, è il barista a scusarsi: con quel rumore non ha sentito bene.</td><td class="fatto">Nel prototipo</td></tr>
+<tr><th scope="row">Fermare tutto con un gesto</th><td>Il palmo aperto per due secondi blocca la scena e permette di respirare, riprendere o uscire.</td><td>Progettato</td></tr>
+</tbody>
+</table>
+</div></section>
+
+<section class="band scuro"><div class="in due alto">
+<div>
+<h2>A che punto siamo</h2>
+<p>Il livello facile del bar funziona in una scena di prova con sagome al posto dei personaggi. Abbiamo completato tre conversazioni dall'inizio alla fine, scrivendo le risposte.</p>
+<p>I prossimi passi sono la prova con il microfono, la scena sul visore e il gesto di pausa.</p>
+</div>
+<div>
+<h2>Cosa resta da verificare</h2>
+<p>La risposta dell'AI a volte impiega diversi secondi. Il barista dovrà reagire subito con un cenno o una breve esclamazione, per non lasciare un silenzio vuoto.</p>
+<p>L'esperienza non è ancora stata provata da persone con ansia sociale: finché non succede, le scelte restano ipotesi basate sugli studi.</p>
+</div>
+</div></section>
+
+<footer>Progetto universitario in corso. Non è uno strumento clinico.</footer>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CoralMC Stats, le statistiche dei giocatori</title>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--blu:#00476d;--sabbia:#edc57f;--chiaro:#f3f7f9;--testo:#0d2a3a;--linea:#c3d4dd}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--chiaro);color:var(--testo);font:18px/1.6 Roboto,system-ui,sans-serif}
+h1{font:500 clamp(40px,5.6vw,70px)/1.05 "Pixelify Sans",Roboto,sans-serif;margin:0;text-wrap:balance}
+h2{font-size:clamp(26px,3vw,36px);line-height:1.15;margin:0 0 .5em;text-wrap:balance}
+h3{font-size:20px;line-height:1.3;margin:0 0 .3em}
+p{margin:0 0 1em;max-width:62ch}
+img{display:block;width:100%;height:auto}
+figure{margin:0}
+.band{padding:clamp(44px,6vw,88px) max(5vw,18px)}
+.in{max-width:1180px;margin:auto}
+.apre{background:var(--blu);color:#fff}
+.apre .in{display:grid;grid-template-columns:1fr 300px;gap:clamp(28px,6vw,96px);align-items:center}
+.apre p{font-size:20px;margin:24px 0 0}
+section.band+section.band:not(.sabbia){padding-top:0}
+.sabbia{background:var(--sabbia)}
+.sabbia+section.band:not(.sabbia){padding-top:clamp(44px,6vw,88px)!important}
+.due{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px)}
+dl{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin:0;padding-bottom:36px;border-bottom:1px solid var(--linea)}
+dt{font-size:15px}
+dd{margin:2px 0 0;font-weight:700;line-height:1.45}
+.fila{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:28px}
+.fila figure{display:grid;grid-template-rows:subgrid;grid-row:span 2;row-gap:16px}
+.fila img{max-width:270px}
+.ingresso{grid-template-columns:repeat(3,1fr)}
+figcaption{font-size:16px;line-height:1.45}
+footer{font-size:15px;padding:28px max(5vw,18px)}
+@media(max-width:760px){.apre .in,.due{grid-template-columns:1fr}.apre img{max-width:230px;margin:auto}dl,.fila{grid-template-columns:1fr 1fr}.fila{column-gap:16px;row-gap:16px}.fila figure{margin-bottom:28px}}
+.casa{max-width:1180px;margin:0 auto 40px;font-size:16px}.casa a{color:inherit;text-underline-offset:4px}
+</style>
+</head>
+<body>
+
+<header class="band apre">
+<nav class="casa"><a href="../index.html">← Tutti i progetti</a></nav>
+<div class="in">
+<div>
+<h1>Le statistiche di CoralMC sul telefono</h1>
+<p>Un'app Android per vedere classifiche e risultati dei giocatori di CoralMC, un server di Minecraft.</p>
+</div>
+<img src="img/classifica.png" width="568" height="1200" alt="Classifica dei giocatori ordinata per vittorie">
+</div></header>
+
+<section class="band"><div class="in"><dl>
+<div><dt>Contesto</dt><dd>Corso di Programmazione Dispositivi Mobili, Informatica, Milano-Bicocca, 2024/25</dd></div>
+<div><dt>Team</dt><dd>4 persone</dd></div>
+<div><dt>Strumenti</dt><dd>Android, Java, Firebase</dd></div>
+<div><dt>Stato</dt><dd>Concluso, app funzionante</dd></div>
+</dl></div></section>
+
+<section class="band"><div class="in due">
+<div>
+<h2>Il problema</h2>
+<p>Chi gioca su CoralMC vuole controllare i propri risultati e confrontarli con quelli degli altri. L'app li raccoglie in un posto solo, anche lontano dal computer.</p>
+</div>
+<div>
+<h2>Il mio ruolo</h2>
+<p>Nel gruppo ho lavorato soprattutto sull'interfaccia: la schermata di registrazione, il carattere in stile Minecraft, la ricerca e le schede dei giocatori seguiti.</p>
+<p>Ho anche sistemato la barra in alto e il profilo, che finivano sotto la fotocamera del telefono.</p>
+</div>
+</div></section>
+
+<section class="band sabbia"><div class="in">
+<h2>Quattro sezioni, sempre a portata di pollice</h2>
+<p>La barra in basso porta alle quattro parti principali dell'app.</p>
+<div class="fila">
+<figure><figcaption><h3>Seguiti</h3>I giocatori salvati, per ritrovarli subito.</figcaption><img src="img/seguiti.png" width="568" height="1200" alt="Elenco dei giocatori seguiti con il loro livello"></figure>
+<figure><figcaption><h3>Classifica</h3>Per livello, vittorie o uccisioni. Il cuore salva un giocatore.</figcaption><img src="img/classifica.png" width="568" height="1200" alt="Classifica con tre schede: Livello, Vittorie, Kills"></figure>
+<figure><figcaption><h3>Ricerca</h3>Basta il nome per trovare un giocatore.</figcaption><img src="img/ricerca.png" width="568" height="1200" alt="Schermata di ricerca con un campo per il nome del giocatore"></figure>
+<figure><figcaption><h3>Profilo</h3>Le proprie statistiche, con il personaggio in evidenza.</figcaption><img src="img/profilo.png" width="568" height="1200" alt="Profilo di un giocatore con livello e statistiche"></figure>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Il primo accesso</h2>
+<p>Dopo l'accesso si collega il proprio nome di gioco. Da quel momento le statistiche sono a un tocco di distanza.</p>
+<div class="fila ingresso">
+<figure><figcaption><h3>Accesso</h3>Con email o con Google.</figcaption><img src="img/login.png" width="568" height="1200" alt="Schermata di accesso"></figure>
+<figure><figcaption><h3>Registrazione</h3>Uno sfondo diverso la distingue dall'accesso.</figcaption><img src="img/register.png" width="568" height="1200" alt="Schermata di registrazione su sfondo viola"></figure>
+<figure><figcaption><h3>Nome di gioco</h3>Si può cambiare in qualsiasi momento.</figcaption><img src="img/nickname.png" width="568" height="1200" alt="Schermata per inserire il proprio nickname"></figure>
+</div>
+</div></section>
+
+<section class="band"><div class="in due">
+<div>
+<h2>Lo stile</h2>
+<p>I colori vengono dal logo del server. Il carattere a pixel richiama il gioco nei titoli e nei nomi, mentre Roboto tiene leggibili numeri ed etichette.</p>
+</div>
+<div>
+<h2>Cosa resta da fare</h2>
+<p>L'app copre le funzioni di base. Tra le idee per il seguito c'erano le statistiche di tutte le modalità, lo stato online dei giocatori e una sezione per eventi e tornei.</p>
+</div>
+</div></section>
+
+<footer>Progetto universitario. Minecraft e CoralMC appartengono ai rispettivi proprietari.</footer>
+</body>
+</html>

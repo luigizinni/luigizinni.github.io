@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scegliere al distributore senza leggere l'etichetta</title>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--chiaro:#eef2f1;--scuro:#17313a;--giallo:#f4bf3a;--linea:#b9c6c6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--chiaro);color:var(--scuro);font:17px/1.6 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.12;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,4.8vw,56px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(27px,3.4vw,40px);font-weight:800;letter-spacing:-.015em;margin-bottom:.5em}
+h3{font-size:20px;font-weight:600;margin-bottom:.35em}
+p{margin:0 0 1em;max-width:66ch}
+.band{padding:clamp(44px,6vw,88px) max(5vw,18px)}
+.in{max-width:1180px;margin:auto}
+.scuro{background:var(--scuro);color:var(--chiaro)}
+.band:not(.scuro)+.band:not(.scuro){padding-top:0}
+.due{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:center}
+.alto{align-items:start}
+.apre p{font-size:19px;margin-top:20px}
+.apre svg{display:block;width:100%;height:auto}
+dl{display:grid;grid-template-columns:repeat(5,1fr);gap:24px;margin:0;padding-bottom:36px;border-bottom:1px solid var(--linea)}
+dt{font-size:14px}
+dd{margin:2px 0 0;font-weight:600}
+.fasi{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
+.fasi li{border-top:3px solid #6f8b92;padding:14px 6px 0 0;font-size:15px;line-height:1.45}
+.fasi b{display:block;font-size:17px;line-height:1.25;margin-bottom:6px}
+.fasi .nodo{border-color:var(--giallo)}
+.fasi .nodo b{color:var(--giallo)}
+.nota{margin:32px 0 0;font-size:19px}
+.righe{border-top:1px solid var(--linea)}
+.righe>div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:8px 40px;padding:22px 0;border-bottom:1px solid var(--linea)}
+.righe p,.righe h3{margin:0}
+.scuro .righe,.scuro .righe>div{border-color:#4b656d}
+footer{font-size:14px;padding:28px max(5vw,18px)}
+@media(max-width:900px){.fasi{grid-template-columns:1fr;gap:0}.fasi li{border-top:0;border-left:3px solid #6f8b92;padding:0 0 20px 16px}}
+@media(max-width:760px){.due,.righe>div{grid-template-columns:1fr}dl{grid-template-columns:1fr 1fr}}
+.casa{max-width:1180px;margin:0 auto 40px;font-size:16px}.casa a{color:inherit;text-underline-offset:4px}
+</style>
+</head>
+<body>
+
+<header class="band scuro apre">
+<nav class="casa"><a href="../index.html">← Tutti i progetti</a></nav>
+<div class="in due">
+<div>
+<h1>Scegliere al distributore senza poter leggere l'etichetta</h1>
+<p>Una ricerca su come chi ha allergie, intolleranze o una dieta specifica compra ai distributori automatici.</p>
+</div>
+<svg viewBox="0 0 520 380" role="img" aria-label="Schema: dal vetro si vede solo il fronte della confezione, gli ingredienti sono sul retro" font-family="Schibsted Grotesk,system-ui,sans-serif">
+<rect x="10" y="20" width="236" height="290" rx="10" fill="#234853" stroke="#6f8b92" stroke-width="2"/>
+<rect x="78" y="62" width="100" height="150" rx="6" fill="#eef2f1"/>
+<rect x="94" y="88" width="68" height="16" rx="3" fill="#17313a"/><circle cx="128" cy="150" r="26" fill="#f4bf3a"/>
+<path d="M58 226h140" stroke="#6f8b92" stroke-width="5" stroke-linecap="round"/>
+<path d="M30 200L100 40M50 214L130 40" stroke="#eef2f1" stroke-opacity=".25" stroke-width="7"/>
+<text x="128" y="276" text-anchor="middle" fill="#eef2f1" font-size="19" font-weight="600">1,20 €</text>
+<text x="128" y="346" text-anchor="middle" fill="#eef2f1" font-size="19">Prima di pagare</text>
+<path d="M258 165h22m-8-8l8 8-8 8" fill="none" stroke="#f4bf3a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="312" y="42" width="160" height="240" rx="8" fill="#eef2f1"/>
+<text x="330" y="76" fill="#17313a" font-size="18" font-weight="600">Ingredienti</text>
+<g fill="#8fa3a6"><rect x="330" y="92" width="124" height="8" rx="4"/><rect x="330" y="110" width="104" height="8" rx="4"/><rect x="330" y="128" width="118" height="8" rx="4"/></g>
+<rect x="324" y="152" width="136" height="60" rx="5" fill="#f4bf3a"/>
+<text x="334" y="177" fill="#17313a" font-size="16">Può contenere</text><text x="334" y="199" fill="#17313a" font-size="16">tracce di…</text>
+<g fill="#8fa3a6"><rect x="330" y="230" width="112" height="8" rx="4"/><rect x="330" y="248" width="80" height="8" rx="4"/></g>
+<text x="392" y="346" text-anchor="middle" fill="#eef2f1" font-size="19">Dopo aver pagato</text>
+</svg>
+</div></header>
+
+<section class="band"><div class="in"><dl>
+<div><dt>Contesto</dt><dd>Corso di Ergonomia Cognitiva, TTC, Milano-Bicocca</dd></div>
+<div><dt>Stato</dt><dd>In corso: ricerca avviata, prototipo da progettare</dd></div>
+<div><dt>Team</dt><dd>3 persone</dd></div>
+<div><dt>Metodi</dt><dd>Analisi della letteratura, task analysis, interviste, questionario</dd></div>
+<div><dt>Partecipanti</dt><dd>5 interviste analizzate, target 18-25 anni</dd></div>
+</dl></div></section>
+
+<section class="band"><div class="in due alto">
+<div>
+<h2>Il problema</h2>
+<p>Al supermercato si può girare una confezione e leggere gli ingredienti. Al distributore c'è il vetro: si vede solo il fronte, e il retro si legge dopo aver pagato.</p>
+<p>Per chi deve evitare un ingrediente, quell'informazione decide se il prodotto si può mangiare. Abbiamo studiato cosa succede quando manca.</p>
+</div>
+<div>
+<h2>Il mio ruolo</h2>
+<p>Abbiamo svolto ogni fase in gruppo: lo studio della letteratura, le ipotesi, la traccia delle interviste, l'analisi delle risposte e il questionario.</p>
+<p>Ho quindi seguito la ricerca dall'inizio, dalla definizione del problema alle indicazioni per il progetto.</p>
+</div>
+</div></section>
+
+<section class="band scuro"><div class="in">
+<h2>L'acquisto, passo per passo</h2>
+<p>Prima delle interviste abbiamo scomposto l'acquisto in sette fasi, con le azioni e gli ostacoli possibili di ognuna. Da qui sono nate le domande.</p>
+<ol class="fasi">
+<li><b>Guardare</b>Osservare i ripiani e riconoscere i prodotti.</li>
+<li><b>Cercare</b>Trovare gli ingredienti: sul fronte, online o a memoria.</li>
+<li><b>Valutare</b>Capire se l'informazione è affidabile.</li>
+<li><b>Decidere</b>Comprare un prodotto noto, provarne uno nuovo o rinunciare.</li>
+<li class="nodo"><b>Pagare</b>Acquistare e ritirare il prodotto.</li>
+<li class="nodo"><b>Controllare</b>Girare la confezione e leggere il retro.</li>
+<li><b>Dopo</b>In caso di sintomi, capire se dipendono dal prodotto.</li>
+</ol>
+<p class="nota">Il punto critico è l'ordine: il controllo che serve per decidere arriva dopo il pagamento.</p>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Cosa è emerso dalle interviste</h2>
+<p>Siamo partiti da quattro ipotesi e abbiamo confrontato le risposte di persone con celiachia, con intolleranze e con una dieta scelta.</p>
+<div class="righe" style="margin-top:28px">
+<div><h3>Si compra ciò che si conosce già</h3><p>Tutte e cinque le persone si affidano a prodotti noti, spesso letti con calma a casa o al supermercato. Le novità quasi non vengono considerate.</p></div>
+<div><h3>Lo smartphone aiuta meno del previsto</h3><p>Ci aspettavamo ricerche online sul posto. Le fa abitualmente una sola persona, e i dati che trova non sempre coincidono con la confezione.</p></div>
+<div><h3>Nel dubbio si rinuncia</h3><p>Quando mancano gli ingredienti, la reazione più comune è non comprare, anche avendo fame.</p></div>
+<div><h3>Fidarsi della categoria può ingannare</h3><p>Uno snack che sembra sicuro per tipo, come le patatine, può contenere tracce dell'ingrediente da evitare. C'è chi lo ha scoperto solo dopo l'acquisto.</p></div>
+<div><h3>Un rischio più alto non porta sempre a evitare</h3><p>Pensavamo che chi rischia di più evitasse il distributore. In parte è così, ma c'è anche chi continua a usarlo controllando molto di più.</p></div>
+</div>
+</div></section>
+
+<section class="band scuro"><div class="in">
+<h2>Cosa dovrà fare il progetto</h2>
+<p>Dai risultati abbiamo ricavato tre indicazioni per la fase di progettazione.</p>
+<div class="righe" style="margin-top:28px">
+<div><h3>Informazioni prima del pagamento</h3><p>Ingredienti e allergeni devono essere consultabili prima di comprare.</p></div>
+<div><h3>Allergeni facili da riconoscere</h3><p>Filtri digitali o indicazioni uguali per tutti i prodotti, visibili sul fronte.</p></div>
+<div><h3>Contaminazione sotto controllo</h3><p>Chi compra deve sapere se un prodotto può essere entrato in contatto con altri ingredienti.</p></div>
+</div>
+</div></section>
+
+<section class="band"><div class="in due alto">
+<div>
+<h2>A che punto siamo</h2>
+<p>Abbiamo preparato un questionario di 26 domande per verificare i risultati su un gruppo più ampio. Il passo successivo è il prototipo.</p>
+</div>
+<div>
+<h2>Limiti</h2>
+<p>Cinque interviste bastano per far emergere i problemi, non per dire quanto siano diffusi. In alcune, inoltre, non tutte le domande previste sono state poste.</p>
+</div>
+</div></section>
+
+<footer>Progetto universitario. I risultati sono riportati in forma anonima e aggregata.</footer>
+</body>
+</html>

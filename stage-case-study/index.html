@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Più AI a confronto su un caso clinico</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--scuro:#3a1420;--rosso:#a82e45;--chiaro:#fbf6f4;--linea:#e2d0cd}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--chiaro);color:var(--scuro);font:18px/1.6 Figtree,system-ui,sans-serif}
+h1,h2{font-weight:800;line-height:1.1;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5.2vw,64px);max-width:18ch}
+h2{font-size:clamp(26px,3vw,38px);margin-bottom:.5em}
+h3{font-size:20px;line-height:1.3;margin:0 0 .3em}
+p{margin:0 0 1em;max-width:64ch}
+img{display:block;width:100%;height:auto;border-radius:10px}
+figure{margin:0}
+figcaption{margin-bottom:14px;max-width:64ch}
+.band{padding:clamp(44px,6vw,88px) max(5vw,18px)}
+.in{max-width:1180px;margin:auto}
+.scuro{background:var(--scuro);color:var(--chiaro)}
+header p{font-size:20px;margin:24px 0 0}
+section.band:not(.scuro)+section.band:not(.scuro){padding-top:0}
+.due{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px)}
+dl{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin:0;padding-bottom:36px;border-bottom:1px solid var(--linea)}
+dt{font-size:15px}
+dd{margin:2px 0 0;font-weight:700;line-height:1.45}
+ol{list-style:none;counter-reset:n;display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin:28px 0 0;padding:0}
+li{counter-increment:n;border-top:3px solid var(--rosso);padding-top:14px}
+li::before{content:counter(n);font-weight:800;color:var(--rosso)}
+li p{margin:0}
+footer{font-size:15px;padding:28px max(5vw,18px)}
+@media(max-width:760px){.due,ol{grid-template-columns:1fr}dl{grid-template-columns:1fr 1fr}}
+.casa{max-width:1180px;margin:0 auto 40px;font-size:16px}.casa a{color:inherit;text-underline-offset:4px}
+</style>
+</head>
+<body>
+
+<header class="band scuro">
+<nav class="casa"><a href="../index.html">← Tutti i progetti</a></nav>
+<div class="in">
+<h1>Più AI a confronto su un caso clinico</h1>
+<p>Un prototipo in cui diversi agenti AI discutono le linee guida di cardiologia prima di proporre una raccomandazione.</p>
+</div></header>
+
+<section class="band"><div class="in"><dl>
+<div><dt>Contesto</dt><dd>Stage della laurea triennale in Informatica, Milano-Bicocca</dd></div>
+<div><dt>Periodo</dt><dd>Maggio-luglio 2025</dd></div>
+<div><dt>Strumenti</dt><dd>Python, AutoGen, Gradio, LM Studio</dd></div>
+<div><dt>Stato</dt><dd>Prototipo concluso</dd></div>
+</dl></div></section>
+
+<section class="band"><div class="in due">
+<div>
+<h2>Il problema</h2>
+<p>Un'AI che dà una sola risposta può sembrare sicura anche quando sbaglia. In medicina serve vedere anche i dubbi e sapere da dove arriva un consiglio.</p>
+</div>
+<div>
+<h2>Il mio ruolo</h2>
+<p>Ho sviluppato il sistema: i ruoli degli agenti, le loro istruzioni, il calcolo della classifica e una semplice interfaccia web per usarlo senza il terminale.</p>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Come arriva a una raccomandazione</h2>
+<ol>
+<li><h3>L'esperto</h3><p>Dice quali linee guida si applicano al paziente e perché.</p></li>
+<li><h3>L'avvocato del diavolo</h3><p>Cerca rischi, dubbi e informazioni mancanti.</p></li>
+<li><h3>La classifica</h3><p>Ogni linea guida riceve un punteggio in base a forza, prove, anno e area di validità.</p></li>
+<li><h3>La decisione</h3><p>Mostra la linea guida più alta in classifica insieme alle obiezioni.</p></li>
+</ol>
+</div></section>
+
+<section class="band scuro"><div class="in">
+<h2>L'interfaccia</h2>
+<figure>
+<figcaption>A sinistra si inserisce il caso, a destra compaiono la raccomandazione e le obiezioni. Il dialogo completo tra gli agenti si apre solo se serve.</figcaption>
+<img src="img/interfaccia.jpg" width="1279" height="670" alt="Interfaccia web con il caso clinico a sinistra e il risultato dell'analisi a destra">
+</figure>
+</div></section>
+
+<section class="band"><div class="in due">
+<div>
+<h2>I dati restano sul computer</h2>
+<p>I modelli funzionano in locale, quindi il caso clinico non viene inviato a servizi esterni.</p>
+</div>
+<div>
+<h2>I limiti</h2>
+<p>È un prototipo di ricerca, provato su casi d'esempio di una sola malattia. Non è uno strumento per decidere cure reali.</p>
+</div>
+</div></section>
+
+<footer>Progetto universitario. Il caso clinico mostrato è un esempio.</footer>
+</body>
+</html>
