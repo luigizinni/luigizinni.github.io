@@ -3,134 +3,167 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Somnia, un catalogo di sogni</title>
-<link href="https://api.fontshare.com/v2/css?f[]=clash-display@600&display=swap" rel="stylesheet">
-<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<title>Somnia, case study di Luigi Zinni</title>
+<meta name="description" content="Concept di un servizio di streaming di sogni: personas, wireframe, design system e interfaccia per desktop e mobile.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="Somnia, case study di Luigi Zinni">
+<meta property="og:description" content="Concept di un servizio di streaming di sogni: personas, wireframe, design system e interfaccia per desktop e mobile.">
+<meta property="og:url" content="https://luigizinni.github.io/somnia-case-study/">
+<meta property="og:image" content="https://luigizinni.github.io/somnia-case-study/img/anteprima.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/icona.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../img/icona.png">
+<meta name="theme-color" content="#dfcdf3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@500;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../case-study.css">
 <style>
-:root{color-scheme:light;--nero:#180426;--viola:#5e45a3;--lilla:#dfcdf3;--bianco:#f5f4ff;--linea:#cfc6e4}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bianco);color:var(--nero);font:18px/1.6 Satoshi,system-ui,sans-serif;overflow-x:clip}
-h1,h2{font-family:"Clash Display",Satoshi,system-ui,sans-serif;font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
-h1{font-size:clamp(36px,5.2vw,62px)}
-h2{font-size:clamp(28px,3.4vw,42px);margin-bottom:.5em}
-h3{font-size:21px;font-weight:700;line-height:1.25;margin:0 0 .3em}
-p{margin:0 0 1em;max-width:64ch}
-img{display:block;width:100%;height:auto;border-radius:10px}
-figure{margin:0}
-.band{padding:clamp(44px,6vw,88px) max(5vw,18px)}
-.in{max-width:1180px;margin:auto}
-.apre{background:var(--nero);color:var(--bianco);padding-bottom:0}
-.apre p{font-size:20px;margin-top:20px}
-.apre img{margin-top:36px;border-radius:10px 10px 0 0}
-.lilla{background:var(--lilla)}
-.band:not(.lilla):not(.apre)+.band:not(.lilla){padding-top:0}
-.due{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:start}
-.centro{align-items:center}
-.tre{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:28px}
-.tre>div{border-top:3px solid var(--viola);padding-top:16px}
-.tre p{margin:0}
-dl{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin:0;padding-bottom:36px;border-bottom:1px solid var(--linea)}
-dt{font-size:15px}
-dd{margin:2px 0 0;font-weight:700;line-height:1.45}
-.fila{display:grid;gap:28px;margin-top:28px;align-items:start}
-.fila figure{display:grid;grid-template-rows:subgrid;grid-row:span 2;row-gap:14px}
-figcaption{font-size:16px;line-height:1.45}
-.fasi{grid-template-columns:1280fr 1280fr 402fr}
-.pagine{grid-template-columns:repeat(4,1fr)}
-footer{font-size:15px;padding:28px max(5vw,18px)}
-@media(max-width:760px){.due,.tre{grid-template-columns:1fr}dl,.pagine{grid-template-columns:1fr 1fr}.pagine{row-gap:44px}.fila{column-gap:14px}.fasi{grid-template-columns:1fr 1fr}.fasi figure:last-child{grid-column:1/-1;max-width:62%;margin-top:24px}}
-.casa{max-width:1180px;margin:0 auto 40px;font-size:16px}.casa a{color:inherit;text-underline-offset:4px}
+:root{--base:#dfcdf3;--scuro:#180426;--chiaro:#f5f4ff}
+.scura{--fondo:#180426;--testo:#f5f4ff}
+.chiara{--fondo:#f5f4ff;--testo:#180426}
+/* Wireframe, desktop e mobile hanno la stessa altezza; la pagina mobile è divisa in due parti */
+@media(min-width:821px){
+  .catalogo{grid-template-columns:.3338fr .3786fr .55fr}
+  .catalogo .mobile{height:100%}
+  .catalogo .mobile img{height:0;min-height:100%}
+}
+.mobile{display:flex;gap:clamp(8px,1vw,16px)}
+.catalogo .mobile img{aspect-ratio:402/1505}
+.quattro{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--salto);align-items:start}
+.personas{display:grid;gap:clamp(56px,6vw,96px);margin-top:48px}
+.persona{display:grid;grid-template-columns:7fr 4fr;gap:24px clamp(28px,4vw,64px);align-items:center}
+.persona img{display:block;width:100%;height:auto}
+.persona h3+p{margin-top:12px}
+h4{margin:28px 0 6px;font-size:18px;font-weight:800}
+.scelte p{margin-top:8px}
+.scelte{margin-top:48px}
+@media(max-width:1100px){.quattro{grid-template-columns:1fr 1fr;row-gap:56px}}
+@media(max-width:820px){.scelte{gap:32px}.persona{grid-template-columns:1fr}}
+@media(max-width:560px){.quattro{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-
-<header class="band apre">
-<nav class="casa"><a href="../index.html">← Tutti i progetti</a></nav>
-<div class="in">
-<h1>Somnia: scegliere un sogno come si sceglie un film</h1>
-<p>Il sito di un servizio di streaming immaginario, ambientato nel 2050: si sceglie un sogno dal catalogo e lo si vive di notte con una mascherina.</p>
-<img src="img/hero.jpg" width="1280" height="832" alt="Apertura della home di Somnia, con il titolo Stanotte, scegli il tuo sogno">
-</div></header>
-
-<section class="band"><div class="in"><dl>
-<div><dt>Contesto</dt><dd>Corso di Comunicazione Visiva e Design delle Interfacce, TTC, Milano-Bicocca</dd></div>
-<div><dt>Team</dt><dd>5 persone</dd></div>
-<div><dt>Strumenti</dt><dd>Figma, HTML, Tailwind CSS, daisyUI</dd></div>
-<div><dt>Stato</dt><dd>Mockup desktop e mobile, sito in sviluppo</dd></div>
-</dl></div></section>
-
-<section class="band"><div class="in due">
+<aside class="avviso" aria-label="Stato del progetto"><div><svg viewBox="0 0 48 44" width="48" height="44" aria-hidden="true"><path d="M24 5 44 39H4Z" fill="currentColor" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/><path d="M24 15v12" stroke="var(--av-fondo)" stroke-width="5" stroke-linecap="round"/><circle cx="24" cy="35" r="3" fill="var(--av-fondo)"/></svg><p><strong>Progetto in corso</strong> I mockup sono completi, il sito è in sviluppo.<small>I contenuti presentati sono soggetti a modifiche.</small></p></div></aside>
+<header class="pagina" style="padding-bottom:var(--aria)">
+<nav class="nav" aria-label="Navigazione"><a href="../index.html">Tutti i progetti</a><a href="../index.html#contatti">Contatti</a></nav>
+<div class="apertura">
 <div>
-<h2>Il punto di partenza</h2>
-<p>Un prodotto che non esiste non ha regole già note. Il sito deve spiegare cosa fa la mascherina, convincere che sia sicura e rendere semplice la scelta di un sogno.</p>
-<p>Per questo abbiamo usato una forma familiare, quella dei servizi di streaming, per raccontare qualcosa di nuovo.</p>
+<h1>Somnia, un catalogo di sogni</h1>
+<p>Concept di un servizio di streaming ambientato nel 2050: si sceglie un sogno dal catalogo e lo si vive di notte con una mascherina.</p>
 </div>
-<div>
+<div class="scheda">
 <h2>Il mio ruolo</h2>
-<p>Abbiamo svolto insieme ogni fase del design: moodboard, personas, wireframe, design system e mockup per desktop e mobile.</p>
-<p>Nel codice ho impostato la base del sito: colori e caratteri del design system, pulsanti, intestazione e menu per il telefono.</p>
+<dl>
+<div><dt>In gruppo</dt><dd>Moodboard, personas, wireframe, design system e mockup per desktop e mobile, in un team di 5 persone.</dd></div>
+<div><dt>In autonomia</dt><dd>Base del sito nel codice: colori, caratteri, pulsanti, intestazione, piè di pagina e card degli abbonamenti.</dd></div>
+<div><dt>Contesto</dt><dd>Corso di Comunicazione Visiva e Design delle Interfacce, TTC, Università di Milano-Bicocca</dd></div>
+<div><dt>Strumenti</dt><dd>Figma, HTML, Tailwind CSS, daisyUI</dd></div>
+</dl>
+</div>
+</div>
+<img src="img/hero.webp" width="1280" height="832" alt="Apertura della home di Somnia, con il titolo Stanotte, scegli il tuo sogno">
+</header>
+
+<main>
+<section class="banda scura"><div class="pagina">
+<div class="due">
+<h2>Presentare un prodotto che non esiste</h2>
+<div>
+<p>Il sito deve spiegare cosa fa la mascherina, convincere che sia sicura e rendere semplice la scelta di un sogno.</p>
+<p>Per questo l’interfaccia riprende una forma familiare, quella dei servizi di streaming: chi arriva sa già come muoversi e può concentrarsi su ciò che è nuovo.</p>
+</div>
 </div>
 </div></section>
 
-<section class="band"><div class="in">
-<h2>Per chi l'abbiamo pensato</h2>
-<p>Abbiamo immaginato tre persone del 2050, con un rapporto diverso con il sonno.</p>
-<div class="tre">
-<div><h3>Michele, 23 anni</h3><p>Studia e si allena fino a tardi. Fatica ad addormentarsi e a recuperare.</p></div>
-<div><h3>Emma, 16 anni</h3><p>È creativa e ha incubi ricorrenti. Vuole notti serene senza rinunciare alla fantasia.</p></div>
-<div><h3>Sara, 63 anni</h3><p>Viaggia spesso per lavoro. Vuole usare quel tempo per riposare davvero.</p></div>
-</div>
+<section class="banda"><div class="pagina">
+<h2>Le personas</h2>
+<p>Tre persone del 2050, di età e abitudini lontane tra loro. In comune hanno un rapporto difficile con il riposo.</p>
+<div class="personas">
+<article class="persona">
+<a href="img/persona-michele.webp"><img src="img/persona-michele.webp" width="1800" height="1748" loading="lazy" alt="Scheda di Michele Arturi: dati anagrafici, personalità, citazione, biografia, obiettivi e frustrazioni. Apri a grandezza intera"></a>
+<div><h3>Michele Arturi</h3><p>Studia, si allena fino a tardi e ha poco tempo per sé. Fatica ad addormentarsi e di conseguenza a recuperare.</p><h4>Nel servizio</h4><p>Addormentamento e risveglio graduali, e al mattino un resoconto del sonno.</p></div>
+</article>
+<article class="persona">
+<a href="img/persona-emma.webp"><img src="img/persona-emma.webp" width="1800" height="1748" loading="lazy" alt="Scheda di Emma Ricci: dati anagrafici, personalità, citazione, biografia, obiettivi e frustrazioni. Apri a grandezza intera"></a>
+<div><h3>Emma Ricci</h3><p>È creativa e ha incubi ricorrenti. Vorrebbe notti serene, senza rinunciare alla fantasia.</p><h4>Nel servizio</h4><p>Età consigliata e avviso sui contenuti, visibili prima di iniziare un sogno.</p></div>
+</article>
+<article class="persona">
+<a href="img/persona-sara.webp"><img src="img/persona-sara.webp" width="1768" height="1800" loading="lazy" alt="Scheda di Sara Vents: dati anagrafici, personalità, citazione, biografia, obiettivi e frustrazioni. Apri a grandezza intera"></a>
+<div><h3>Sara Vents</h3><p>Si sposta spesso tra città e continenti. Vuole usare il tempo del viaggio per riposare e recuperare energie.</p><h4>Nel servizio</h4><p>Intensità del sonno regolabile in base al luogo, a casa come in viaggio.</p></div>
+</article>
 </div></section>
 
-<section class="band lilla"><div class="in">
-<h2>Dal wireframe al mockup</h2>
-<p>La pagina Catalogo nelle sue fasi. La struttura è rimasta quasi la stessa: un sogno in evidenza, le categorie e le file da scorrere.</p>
-<div class="fila fasi">
-<figure><figcaption>Wireframe</figcaption><img src="img/catalogo-wireframe.jpg" width="1280" height="3835" alt="Wireframe della pagina Catalogo"></figure>
-<figure><figcaption>Mockup desktop</figcaption><img src="img/p-catalogo.jpg" width="1280" height="3381" alt="Mockup desktop della pagina Catalogo"></figure>
-<figure><figcaption>Mobile</figcaption><img src="img/catalogo-mobile.jpg" width="402" height="3009" alt="Mockup mobile della pagina Catalogo"></figure>
-</div>
+<section class="banda chiara"><div class="pagina">
+<h2>Il catalogo, dal wireframe al mockup</h2>
+<p>La pagina si apre con un sogno in evidenza. Seguono le categorie e le file da scorrere, come in un servizio di streaming.</p>
+<ol class="tre fasi catalogo">
+<li><h3>Wireframe</h3><p>Definisce l’ordine dei contenuti e lo spazio di ogni fila.</p>
+<a href="img/catalogo-wireframe.webp"><img loading="lazy" src="img/catalogo-wireframe.webp" width="1280" height="3835" alt="Wireframe della pagina Catalogo, intero"></a></li>
+<li><h3>Mockup desktop</h3><p>Il fondo scuro lascia il colore alle copertine.</p>
+<a href="img/p-catalogo.webp"><img loading="lazy" src="img/p-catalogo.webp" width="1280" height="3381" alt="Mockup desktop della pagina Catalogo, intero"></a></li>
+<li><h3>Mockup mobile</h3><p>Il menu si chiude in un’icona, le file si scorrono con il dito. Qui la pagina è divisa in due parti.</p>
+<a class="mobile" href="img/catalogo-mobile.webp"><img loading="lazy" src="img/catalogo-mobile.webp" width="402" height="3009" style="object-position:top" alt="Mockup mobile della pagina Catalogo, intero, diviso in due parti"><img loading="lazy" src="img/catalogo-mobile.webp" width="402" height="3009" style="object-position:bottom" alt=""></a></li>
+</ol>
 </div></section>
 
-<section class="band"><div class="in due centro">
+<section class="banda"><div class="pagina due" style="align-items:center">
 <div>
 <h2>Sapere cosa si sta per sognare</h2>
-<p>Un sogno coinvolge più di un film, perché lo si vive dall'interno. Prima di iniziare, la scheda mostra l'età consigliata, il punto di vista, la possibilità di sognare insieme e un avviso sui contenuti.</p>
-<p>L'avviso spiega anche cosa non c'è, per esempio scene violente, così chi è sensibile a un tema può decidere con calma.</p>
+<p>Un sogno coinvolge più di un film, perché lo si vive dall’interno. Prima di iniziare, la scheda mostra l’età consigliata, il punto di vista, la possibilità di sognare insieme e un avviso sui contenuti.</p>
+<p>L’avviso indica anche che cosa non è presente, per esempio scene violente. Chi è sensibile a un tema può decidere con calma.</p>
 </div>
-<img src="img/scheda-sogno.jpg" width="951" height="859" alt="Scheda del sogno Oltre l'orizzonte, con etichette e avviso sui contenuti">
+<a href="img/scheda-sogno.webp"><img loading="lazy" src="img/scheda-sogno.webp" width="951" height="859" alt="Scheda del sogno Oltre l’orizzonte, con etichette e avviso sui contenuti"></a>
 </div></section>
 
-<section class="band"><div class="in">
-<h2>Cosa abbiamo cambiato lungo la strada</h2>
-<div class="tre">
-<div><h3>Da mercato a catalogo</h3><p>All'inizio gli utenti vendevano i propri sogni. Siamo passati a un catalogo in abbonamento, più semplice da capire.</p></div>
-<div><h3>Nessuna lettura dei pensieri</h3><p>La prima idea di mascherina registrava i sogni. Ora non legge né registra i pensieri, e la home lo dice subito.</p></div>
-<div><h3>Un solo pubblico</h3><p>Abbiamo tolto la mascherina e la pagina per bambini, per concentrarci su un'offerta chiara.</p></div>
+<section class="banda scura"><div class="pagina">
+<h2>Le decisioni che hanno cambiato il progetto</h2>
+<div class="tre scelte">
+<div><h3>Da mercato a catalogo</h3><p>Nella prima idea gli utenti vendevano i propri sogni. Siamo passati a un catalogo in abbonamento, più semplice da capire.</p></div>
+<div><h3>Nessuna lettura dei pensieri</h3><p>La prima mascherina registrava i sogni. Quella definitiva non legge né registra i pensieri, e la home lo dichiara subito.</p></div>
+<div><h3>Un’offerta più chiara</h3><p>Abbiamo tolto la mascherina e la pagina per bambini, per concentrarci su un solo pubblico.</p></div>
 </div>
 </div></section>
 
-<section class="band lilla"><div class="in">
+<section class="banda chiara"><div class="pagina">
 <h2>Le altre pagine</h2>
-<div class="fila pagine">
-<figure><figcaption><h3>Home</h3>La notte raccontata in cinque passi, dalla scelta al risveglio.</figcaption><img src="img/p-home.jpg" width="1280" height="4949" alt="Pagina Home completa"></figure>
-<figure><figcaption><h3>Prodotto</h3>Come funziona la mascherina e il confronto tra i due modelli.</figcaption><img src="img/p-prodotto.jpg" width="1280" height="4621" alt="Pagina Prodotto completa"></figure>
-<figure><figcaption><h3>Abbonamenti</h3>Tre piani e una tabella per confrontarli.</figcaption><img src="img/p-abbonamenti.jpg" width="1280" height="3485" alt="Pagina Abbonamenti completa"></figure>
-<figure><figcaption><h3>Supporto</h3>Risposte per categoria e guide passo passo.</figcaption><img src="img/p-supporto.jpg" width="1280" height="2286" alt="Pagina Supporto completa"></figure>
+<div class="quattro pagine">
+<figure><figcaption><h3>Home</h3><p>Racconta la notte in cinque passi, dalla scelta al risveglio.</p></figcaption><a href="img/p-home.webp"><img loading="lazy" src="img/p-home.webp" width="1280" height="4949" alt="Pagina Home su desktop, intera"></a></figure>
+<figure><figcaption><h3>Prodotto</h3><p>Spiega come funziona la mascherina e confronta i due modelli.</p></figcaption><a href="img/p-prodotto.webp"><img loading="lazy" src="img/p-prodotto.webp" width="1280" height="4621" alt="Pagina Prodotto su desktop, intera"></a></figure>
+<figure><figcaption><h3>Abbonamenti</h3><p>Presenta tre piani, con una tabella per confrontarli.</p></figcaption><a href="img/p-abbonamenti.webp"><img loading="lazy" src="img/p-abbonamenti.webp" width="1280" height="3485" alt="Pagina Abbonamenti su desktop, intera"></a></figure>
+<figure><figcaption><h3>Supporto</h3><p>Raccoglie risposte per categoria e guide passo passo.</p></figcaption><a href="img/p-supporto.webp"><img loading="lazy" src="img/p-supporto.webp" width="1280" height="2286" alt="Pagina Supporto su desktop, intera"></a></figure>
 </div>
 </div></section>
 
-<section class="band"><div class="in due">
-<div>
+<section class="banda"><div class="pagina">
+<div class="due">
 <h2>Dal design system al codice</h2>
-<p>Colori, caratteri, pulsanti, etichette, intestazione e piè di pagina sono definiti una volta in Figma. Nel codice hanno gli stessi valori, così le pagine restano coerenti.</p>
-</div>
 <div>
-<h2>A che punto siamo</h2>
-<p>I mockup coprono le cinque pagine su desktop e mobile. Il sito è in costruzione: la base e l'intestazione sono pronte, le pagine sono il prossimo passo.</p>
+<p>Colori, caratteri, pulsanti, etichette, intestazione e piè di pagina sono definiti una volta in Figma. Nel codice hanno gli stessi valori, così le pagine restano coerenti.</p>
+<p>I mockup coprono le cinque pagine su desktop e mobile. Il sito è in sviluppo: sono pronti la base, l’intestazione, il piè di pagina e le card degli abbonamenti.</p>
+</div>
+</div>
+<div class="due competenze">
+<h2>Competenze acquisite</h2>
+<dl>
+<div><dt>Personas</dt><dd>Tre profili con obiettivi e frustrazioni diversi, per orientare il progetto.</dd></div>
+<div><dt>Progettazione dell’interfaccia</dt><dd>Wireframe e mockup di cinque pagine, per desktop e mobile.</dd></div>
+<div><dt>Design system</dt><dd>Colori, caratteri e componenti condivisi tra tutte le pagine.</dd></div>
+<div><dt>Contenuti e trasparenza</dt><dd>Etichette e avvisi che aiutano a scegliere in modo consapevole.</dd></div>
+<div><dt>Dal design al codice</dt><dd>Trasferimento del design system in HTML con Tailwind CSS e daisyUI.</dd></div>
+<div><dt>Lavoro di gruppo</dt><dd>Decisioni condivise in un team di cinque persone, dal concept ai mockup.</dd></div>
+</dl>
 </div>
 </div></section>
+</main>
 
-<footer>Progetto universitario. Somnia è un servizio immaginario.</footer>
+<section class="banda chiusura scura" aria-label="Contatti"><div class="pagina">
+<div><h2>Cerco uno stage in UX/UI design.</h2><a class="azione" href="../index.html#contatti">Contattami</a></div>
+<a href="../index.html" style="font-weight:800">Tutti i progetti</a>
+</div></section>
+<footer><div class="pagina">Progetto universitario. Somnia è un servizio immaginario.</div></footer>
 </body>
 </html>

@@ -3,140 +3,176 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Distributori automatici ed esigenze alimentari</title>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<title>Distributori automatici ed esigenze alimentari, case study di Luigi Zinni</title>
+<meta name="description" content="Ricerca di ergonomia cognitiva su come sceglie al distributore chi ha restrizioni alimentari: task analysis, interviste e requisiti di progetto.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="Distributori automatici ed esigenze alimentari, case study di Luigi Zinni">
+<meta property="og:description" content="Ricerca di ergonomia cognitiva su come sceglie al distributore chi ha restrizioni alimentari: task analysis, interviste e requisiti di progetto.">
+<meta property="og:url" content="https://luigizinni.github.io/ergonomia-case-study/">
+<meta property="og:image" content="https://luigizinni.github.io/ergonomia-case-study/img/anteprima.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/icona.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../img/icona.png">
+<meta name="theme-color" content="#f4bf3a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@500;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../case-study.css">
 <style>
-:root{color-scheme:light;--chiaro:#eef2f1;--scuro:#17313a;--giallo:#f4bf3a;--linea:#b9c6c6}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--chiaro);color:var(--scuro);font:17px/1.6 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{line-height:1.12;margin:0;text-wrap:balance}
-h1{font-size:clamp(34px,4.8vw,56px);font-weight:800;letter-spacing:-.02em}
-h2{font-size:clamp(27px,3.4vw,40px);font-weight:800;letter-spacing:-.015em;margin-bottom:.5em}
-h3{font-size:20px;font-weight:600;margin-bottom:.35em}
-p{margin:0 0 1em;max-width:66ch}
-.band{padding:clamp(44px,6vw,88px) max(5vw,18px)}
-.in{max-width:1180px;margin:auto}
-.scuro{background:var(--scuro);color:var(--chiaro)}
-.band:not(.scuro)+.band:not(.scuro){padding-top:0}
-.due{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:center}
-.alto{align-items:start}
-.apre p{font-size:19px;margin-top:20px}
-.apre svg{display:block;width:100%;height:auto}
-dl{display:grid;grid-template-columns:repeat(5,1fr);gap:24px;margin:0;padding-bottom:36px;border-bottom:1px solid var(--linea)}
-dt{font-size:14px}
-dd{margin:2px 0 0;font-weight:600}
-.fasi{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
-.fasi li{border-top:3px solid #6f8b92;padding:14px 6px 0 0;font-size:15px;line-height:1.45}
-.fasi b{display:block;font-size:17px;line-height:1.25;margin-bottom:6px}
-.fasi .nodo{border-color:var(--giallo)}
-.fasi .nodo b{color:var(--giallo)}
-.nota{margin:32px 0 0;font-size:19px}
-.righe{border-top:1px solid var(--linea)}
-.righe>div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:8px 40px;padding:22px 0;border-bottom:1px solid var(--linea)}
-.righe p,.righe h3{margin:0}
-.scuro .righe,.scuro .righe>div{border-color:#4b656d}
-footer{font-size:14px;padding:28px max(5vw,18px)}
-@media(max-width:900px){.fasi{grid-template-columns:1fr;gap:0}.fasi li{border-top:0;border-left:3px solid #6f8b92;padding:0 0 20px 16px}}
-@media(max-width:760px){.due,.righe>div{grid-template-columns:1fr}dl{grid-template-columns:1fr 1fr}}
-.casa{max-width:1180px;margin:0 auto 40px;font-size:16px}.casa a{color:inherit;text-underline-offset:4px}
+:root{--base:#f4bf3a;--scuro:#17313a;--chiaro:#eef2f1}
+.scura{--fondo:#17313a;--testo:#eef2f1}
+.chiara{--fondo:#eef2f1;--testo:#17313a}
+.schema{background:var(--scuro);color:var(--chiaro);border-radius:6px;padding:clamp(24px,5vw,80px) clamp(18px,4vw,64px);display:grid;grid-template-columns:620fr 400fr;gap:clamp(28px,6vw,104px);justify-content:center}
+.schema svg{display:block;width:100%;height:auto;font-family:inherit}
+.schema h2{font-size:clamp(22px,2vw,30px);letter-spacing:-.015em}
+.schema h2+p{margin:6px 0 24px}
+.quattro{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--salto);margin-top:clamp(40px,4vw,64px)}
+.quattro p{margin-top:8px}
+.percorso{display:grid;grid-template-columns:repeat(7,1fr);gap:clamp(16px,1.6vw,28px)}
+.percorso.fasi li:not(:last-child)::after{right:calc(-1*clamp(16px,1.6vw,28px) - 1px)}
+.percorso.fasi li:last-child::before{background:var(--fondo)}
+.percorso.fasi .nodo::before{background:var(--base);border-color:var(--base)}
+.nodo h3{color:var(--base)}
+.righe{list-style:none;padding:0;margin:48px 0 0}
+.ipotesi li{display:grid;grid-template-columns:4fr 6fr 2.4fr;gap:12px clamp(28px,4vw,64px);align-items:start;border-top:2px solid;padding:28px 0}
+.ipotesi li:last-child{padding-bottom:0}
+.ipotesi p{margin:0}
+.ipotesi .esito{justify-self:start;font-weight:800;background:var(--testo);color:var(--fondo);border:2px solid var(--testo);border-radius:4px;padding:6px 14px}
+.ipotesi .parte{background:none;color:var(--testo)}
+.requisiti{display:grid;gap:clamp(16px,1.6vw,24px)}
+.requisiti li{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,6vw,104px);align-items:center}
+.requisiti div{background:var(--testo);color:var(--fondo);border-radius:6px;padding:26px 28px}
+.requisiti li>p{font-size:clamp(19px,1.6vw,24px);line-height:1.35}
+.requisiti h3{color:var(--base)}
+.requisiti h3+p{margin-top:8px}
+.sola{margin:0;padding:0;border:0}
+@media(max-width:1100px){
+  .quattro{grid-template-columns:1fr 1fr;row-gap:40px}
+  .ipotesi li{grid-template-columns:1fr 2fr}
+  .ipotesi .esito{grid-column:2}
+  .percorso.fasi{grid-template-columns:1fr;padding:0 0 0 64px;gap:32px}
+  .percorso.fasi li{display:block}
+  .percorso.fasi li::before{top:-6px;left:-64px}
+  .percorso.fasi li:not(:last-child)::after{width:var(--linea);height:auto;left:calc(-64px + (var(--anello) - var(--linea))/2);right:auto;top:10px;bottom:-40px}
+  .percorso.fasi p{margin-bottom:0}
+}
+@media(max-width:820px){
+  .schema{grid-template-columns:1fr}
+  .percorso.fasi{padding-left:44px}
+  .percorso.fasi li::before{top:-2px;left:-44px}
+  .percorso.fasi li:not(:last-child)::after{left:calc(-44px + (var(--anello) - var(--linea))/2)}
+  .ipotesi li,.requisiti li{grid-template-columns:1fr}
+  .ipotesi .esito{grid-column:1}
+  .requisiti{gap:40px}
+}
+@media(max-width:560px){.quattro{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-
-<header class="band scuro apre">
-<nav class="casa"><a href="../index.html">← Tutti i progetti</a></nav>
-<div class="in due">
+<aside class="avviso" aria-label="Stato del progetto"><div><svg viewBox="0 0 48 44" width="48" height="44" aria-hidden="true"><path d="M24 5 44 39H4Z" fill="currentColor" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/><path d="M24 15v12" stroke="var(--av-fondo)" stroke-width="5" stroke-linecap="round"/><circle cx="24" cy="35" r="3" fill="var(--av-fondo)"/></svg><p><strong>Progetto in corso</strong> Interviste e questionario sono conclusi, il prototipo è da progettare.<small>I contenuti presentati sono soggetti a modifiche.</small></p></div></aside>
+<header class="pagina" style="padding-bottom:var(--aria)">
+<nav class="nav" aria-label="Navigazione"><a href="../index.html">Tutti i progetti</a><a href="../index.html#contatti">Contatti</a></nav>
+<div class="apertura">
 <div>
 <h1>Distributori automatici ed esigenze alimentari</h1>
-<p>Una ricerca di ergonomia cognitiva su come decide cosa comprare chi ha celiachia, intolleranze o una dieta specifica, quando gli ingredienti si possono leggere solo dopo aver pagato.</p>
+<p>Una ricerca di ergonomia cognitiva su come sceglie chi ha celiachia, intolleranze o una dieta specifica, quando gli ingredienti si leggono solo dopo aver pagato.</p>
 </div>
-<svg viewBox="0 0 520 380" role="img" aria-label="Schema: dal vetro si vede solo il fronte della confezione, gli ingredienti sono sul retro" font-family="Schibsted Grotesk,system-ui,sans-serif">
-<rect x="10" y="20" width="236" height="290" rx="10" fill="#234853" stroke="#6f8b92" stroke-width="2"/>
-<rect x="78" y="62" width="100" height="150" rx="6" fill="#eef2f1"/>
-<rect x="94" y="88" width="68" height="16" rx="3" fill="#17313a"/><circle cx="128" cy="150" r="26" fill="#f4bf3a"/>
-<path d="M58 226h140" stroke="#6f8b92" stroke-width="5" stroke-linecap="round"/>
-<path d="M30 200L100 40M50 214L130 40" stroke="#eef2f1" stroke-opacity=".25" stroke-width="7"/>
-<text x="128" y="276" text-anchor="middle" fill="#eef2f1" font-size="19" font-weight="600">1,20 €</text>
-<text x="128" y="346" text-anchor="middle" fill="#eef2f1" font-size="19">Prima di pagare</text>
-<path d="M258 165h22m-8-8l8 8-8 8" fill="none" stroke="#f4bf3a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="312" y="42" width="160" height="240" rx="8" fill="#eef2f1"/>
-<text x="330" y="76" fill="#17313a" font-size="18" font-weight="600">Ingredienti</text>
-<g fill="#8fa3a6"><rect x="330" y="92" width="124" height="8" rx="4"/><rect x="330" y="110" width="104" height="8" rx="4"/><rect x="330" y="128" width="118" height="8" rx="4"/></g>
-<rect x="324" y="152" width="136" height="60" rx="5" fill="#f4bf3a"/>
-<text x="334" y="177" fill="#17313a" font-size="16">Può contenere</text><text x="334" y="199" fill="#17313a" font-size="16">tracce di…</text>
-<g fill="#8fa3a6"><rect x="330" y="230" width="112" height="8" rx="4"/><rect x="330" y="248" width="80" height="8" rx="4"/></g>
-<text x="392" y="346" text-anchor="middle" fill="#eef2f1" font-size="19">Dopo aver pagato</text>
-</svg>
-</div></header>
-
-<section class="band"><div class="in"><dl>
-<div><dt>Contesto</dt><dd>Corso di Ergonomia Cognitiva, TTC, Milano-Bicocca</dd></div>
-<div><dt>Stato</dt><dd>In corso: ricerca avviata, prototipo da progettare</dd></div>
-<div><dt>Team</dt><dd>3 persone</dd></div>
-<div><dt>Metodi</dt><dd>Analisi della letteratura, task analysis, interviste, questionario</dd></div>
-<div><dt>Partecipanti</dt><dd>5 persone intervistate, tra i 18 e i 25 anni</dd></div>
-</dl></div></section>
-
-<section class="band"><div class="in due alto">
-<div>
-<h2>Il problema</h2>
-<p>Al supermercato si può girare una confezione e leggere gli ingredienti. Al distributore c'è il vetro: si vede solo il fronte, e il retro si legge dopo aver pagato.</p>
-<p>Per chi deve evitare un ingrediente, quell'informazione decide se il prodotto si può mangiare. Abbiamo studiato come sceglie chi non può averla, soprattutto in università, dove il tempo è poco e il distributore a volte è l'unica possibilità.</p>
-</div>
-<div>
+<div class="scheda">
 <h2>Il mio ruolo</h2>
-<p>Abbiamo svolto ogni fase in gruppo: lo studio della letteratura, le ipotesi, la traccia delle interviste, l'analisi delle risposte e il questionario.</p>
-<p>Ho quindi seguito la ricerca dall'inizio, dalla definizione del problema alle indicazioni per il progetto.</p>
+<dl>
+<div><dt>In gruppo</dt><dd>Tutte le fasi della ricerca: studi, ipotesi, task analysis, interviste, analisi e questionario, in un team di 3 persone.</dd></div>
+<div><dt>Partecipanti</dt><dd>5 persone intervistate, tra i 18 e i 25 anni, con esigenze alimentari diverse.</dd></div>
+<div><dt>Contesto</dt><dd>Corso di Ergonomia Cognitiva, TTC, Università di Milano-Bicocca</dd></div>
+<div><dt>Metodi</dt><dd>Analisi degli studi, task analysis, interviste semi-strutturate, questionario</dd></div>
+</dl>
+</div>
+</div>
+<div class="schema">
+<div><h2>Prima di pagare</h2><p>Dietro il vetro si vede solo il fronte.</p><svg viewBox="0 0 620 460" role="img" aria-label="Distributore automatico: dietro il vetro si vede solo il fronte delle confezioni"><rect x="4" y="4" width="612" height="452" rx="14" fill="#234853" stroke="#7d979d" stroke-width="4"/><rect x="48" y="50" width="78" height="112" rx="6" fill="#eef2f1"/><rect x="60" y="68" width="54" height="14" rx="3" fill="#17313a"/><circle cx="87.0" cy="119.44" r="18.72" fill="#f4bf3a"/><text x="87" y="196" text-anchor="middle" font-size="16" font-weight="800" fill="#eef2f1">1,20 €</text><rect x="152" y="50" width="78" height="112" rx="6" fill="#eef2f1"/><circle cx="191.0" cy="90.32" r="17.16" fill="#17313a"/><rect x="168" y="126.16000000000001" width="46" height="12" rx="3" fill="#f4bf3a"/><text x="191" y="196" text-anchor="middle" font-size="16" font-weight="800" fill="#eef2f1">1,00 €</text><rect x="256" y="50" width="78" height="112" rx="6" fill="#f4bf3a"/><rect x="268" y="97.03999999999999" width="54" height="26" rx="4" fill="#17313a"/><text x="295" y="196" text-anchor="middle" font-size="16" font-weight="800" fill="#eef2f1">1,50 €</text><rect x="360" y="50" width="78" height="112" rx="6" fill="#eef2f1"/><rect x="372" y="68" width="54" height="14" rx="3" fill="#17313a"/><circle cx="399.0" cy="119.44" r="18.72" fill="#f4bf3a"/><text x="399" y="196" text-anchor="middle" font-size="16" font-weight="800" fill="#eef2f1">0,90 €</text><path d="M36 172h418" stroke="#7d979d" stroke-width="5" stroke-linecap="round"/><rect x="48" y="240" width="78" height="112" rx="6" fill="#f4bf3a"/><rect x="60" y="287.04" width="54" height="26" rx="4" fill="#17313a"/><text x="87" y="386" text-anchor="middle" font-size="16" font-weight="800" fill="#eef2f1">1,10 €</text><rect x="152" y="240" width="78" height="112" rx="6" fill="#eef2f1"/><rect x="164" y="258" width="54" height="14" rx="3" fill="#17313a"/><circle cx="191.0" cy="309.44" r="18.72" fill="#f4bf3a"/><text x="191" y="386" text-anchor="middle" font-size="16" font-weight="800" fill="#eef2f1">1,30 €</text><rect x="256" y="240" width="78" height="112" rx="6" fill="#eef2f1"/><circle cx="295.0" cy="280.32" r="17.16" fill="#17313a"/><rect x="272" y="316.16" width="46" height="12" rx="3" fill="#f4bf3a"/><text x="295" y="386" text-anchor="middle" font-size="16" font-weight="800" fill="#eef2f1">1,00 €</text><rect x="360" y="240" width="78" height="112" rx="6" fill="#f4bf3a"/><rect x="372" y="287.04" width="54" height="26" rx="4" fill="#17313a"/><text x="399" y="386" text-anchor="middle" font-size="16" font-weight="800" fill="#eef2f1">1,20 €</text><path d="M36 362h418" stroke="#7d979d" stroke-width="5" stroke-linecap="round"/><path d="M40 400L250 24M80 424L320 24" stroke="#eef2f1" stroke-opacity=".14" stroke-width="16"/><path d="M486 4v452" stroke="#7d979d" stroke-width="4"/><rect x="514" y="60" width="74" height="40" rx="5" fill="#f4bf3a"/><g fill="#7d979d"><circle cx="528" cy="130" r="7"/><circle cx="551" cy="130" r="7"/><circle cx="574" cy="130" r="7"/><circle cx="528" cy="154" r="7"/><circle cx="551" cy="154" r="7"/><circle cx="574" cy="154" r="7"/><circle cx="528" cy="178" r="7"/><circle cx="551" cy="178" r="7"/><circle cx="574" cy="178" r="7"/><circle cx="528" cy="202" r="7"/><circle cx="551" cy="202" r="7"/><circle cx="574" cy="202" r="7"/></g><rect x="514" y="370" width="74" height="46" rx="5" fill="#17313a"/></svg></div>
+<div><h2>Dopo aver pagato</h2><p>Il retro dice se si può mangiare.</p><svg viewBox="0 0 400 460" role="img" aria-label="Retro della confezione, con la lista degli ingredienti e la scritta Può contenere tracce di"><rect x="40" y="4" width="320" height="452" rx="12" fill="#eef2f1"/><text x="72" y="62" font-size="30" font-weight="800" fill="#17313a">Ingredienti</text><rect x="72" y="88" width="256" height="11" rx="5.5" fill="#8fa3a6"/><rect x="72" y="112" width="220" height="11" rx="5.5" fill="#8fa3a6"/><rect x="72" y="136" width="244" height="11" rx="5.5" fill="#8fa3a6"/><rect x="72" y="160" width="180" height="11" rx="5.5" fill="#8fa3a6"/><rect x="60" y="204" width="280" height="100" rx="8" fill="#f4bf3a"/><text font-size="26" font-weight="800" fill="#17313a"><tspan x="80" y="246">Può contenere</tspan><tspan x="80" y="280">tracce di…</tspan></text><rect x="72" y="336" width="240" height="11" rx="5.5" fill="#8fa3a6"/><rect x="72" y="360" width="200" height="11" rx="5.5" fill="#8fa3a6"/><rect x="72" y="384" width="120" height="11" rx="5.5" fill="#8fa3a6"/></svg></div>
+</div>
+</header>
+
+<main>
+<section class="banda chiara"><div class="pagina">
+<div class="due">
+<h2>Decidere senza poter leggere</h2>
+<div>
+<p>Al supermercato si può girare una confezione e leggere gli ingredienti. Al distributore c’è il vetro. Per chi deve evitare un ingrediente, quell’informazione decide se il prodotto si può mangiare.</p>
+<p>Abbiamo studiato questa scelta soprattutto in università, dove il tempo è poco e il distributore a volte è l’unica possibilità. Dagli studi abbiamo ricavato quattro barriere.</p>
+</div>
+</div>
+<div class="quattro">
+<div><h3>Accesso</h3><p>La confezione non si può prendere in mano né girare.</p></div>
+<div><h3>Lettura</h3><p>Caratteri piccoli, poco contrasto e luce artificiale.</p></div>
+<div><h3>Comprensione</h3><p>Termini tecnici o generici, che non chiariscono se c’è un allergene.</p></div>
+<div><h3>Accuratezza</h3><p>Ricette che cambiano senza che sia segnalato con chiarezza.</p></div>
 </div>
 </div></section>
 
-<section class="band scuro"><div class="in">
-<h2>L'acquisto, passo per passo</h2>
-<p>Prima delle interviste abbiamo scomposto l'acquisto in sette fasi, con le azioni e gli ostacoli possibili di ognuna. Da qui sono nate le domande.</p>
-<ol class="fasi">
-<li><b>Guardare</b>Osservare i ripiani e riconoscere i prodotti.</li>
-<li><b>Cercare</b>Trovare gli ingredienti: sul fronte, online o a memoria.</li>
-<li><b>Valutare</b>Capire se l'informazione è affidabile.</li>
-<li><b>Decidere</b>Comprare un prodotto noto, provarne uno nuovo o rinunciare.</li>
-<li class="nodo"><b>Pagare</b>Acquistare e ritirare il prodotto.</li>
-<li class="nodo"><b>Controllare</b>Girare la confezione e leggere il retro.</li>
-<li><b>Dopo</b>In caso di sintomi, capire se dipendono dal prodotto.</li>
+<section class="banda scura"><div class="pagina">
+<h2>L’acquisto, passo per passo</h2>
+<p>Prima delle interviste abbiamo scomposto l’acquisto in sette fasi, con le azioni e gli ostacoli di ognuna. Da qui sono nate le domande.</p>
+<ol class="fasi percorso">
+<li><h3>Guardare</h3><p>Osservare i ripiani e riconoscere i prodotti.</p></li>
+<li><h3>Cercare</h3><p>Trovare gli ingredienti sul fronte, online o a memoria.</p></li>
+<li><h3>Valutare</h3><p>Capire se l’informazione è affidabile.</p></li>
+<li><h3>Decidere</h3><p>Comprare un prodotto noto, provarne uno nuovo o rinunciare.</p></li>
+<li class=nodo><h3>Pagare</h3><p>Acquistare e ritirare il prodotto.</p></li>
+<li class=nodo><h3>Controllare</h3><p>Girare la confezione e leggere il retro.</p></li>
+<li><h3>Dopo</h3><p>In caso di sintomi, capire se dipendono dal prodotto.</p></li>
 </ol>
-<p class="nota">Il punto critico è l'ordine: il controllo che serve per decidere arriva dopo il pagamento.</p>
+<p class="stacco">Il punto critico è l’ordine: il controllo che serve per decidere arriva dopo il pagamento.</p>
 </div></section>
 
-<section class="band"><div class="in">
-<h2>Cosa è emerso dalle interviste</h2>
-<p>Siamo partiti da quattro ipotesi, ricavate dagli studi. Le abbiamo confrontate con le risposte di due persone con celiachia, due con intolleranze e una con una dieta scelta.</p>
-<div class="righe" style="margin-top:28px">
-<div><h3>Prima di comprare si cercano informazioni</h3><p><b>Confermata in parte.</b> Quasi tutti si affidano al ricordo di prodotti già letti a casa o al supermercato. Una sola persona cerca online ogni volta, e i dati che trova non sempre coincidono con la confezione.</p></div>
-<div><h3>Senza ingredienti la scelta diventa difficile</h3><p><b>Confermata.</b> Nel dubbio la reazione più comune è rinunciare, anche avendo fame. L'alternativa è comprare alla cieca e leggere il retro dopo: se il prodotto non va bene, i soldi sono persi.</p></div>
-<div><h3>Si sceglie ciò che si conosce già</h3><p><b>Confermata.</b> Vale per tutte e cinque le persone, e le novità quasi non vengono considerate. Conoscere il tipo di prodotto però non basta: anche le patatine possono contenere tracce di glutine o derivati del latte.</p></div>
-<div><h3>Chi rischia di più evita il distributore</h3><p><b>Confermata in parte.</b> Delle due persone con celiachia, una ha comprato solo acqua. L'altra continua a usare il distributore, ma controlla ogni prodotto prima e dopo l'acquisto.</p></div>
-</div>
+<section class="banda"><div class="pagina">
+<h2>Quattro ipotesi, cinque interviste</h2>
+<p>Abbiamo confrontato le ipotesi con le risposte di due persone con celiachia, due con intolleranze e una che segue una dieta per scelta.</p>
+<ul class="righe ipotesi">
+<li><h3>Prima di comprare si cercano informazioni</h3><p>Quasi tutti si affidano al ricordo di prodotti già letti a casa o al supermercato. La ricerca online è rara, e i dati trovati non sempre coincidono con la confezione.</p><p class="esito parte">Confermata in parte</p></li>
+<li><h3>Senza ingredienti la scelta diventa difficile</h3><p>Nel dubbio la reazione più comune è rinunciare, anche avendo fame. L’alternativa è comprare e leggere dopo: se il prodotto non va bene, i soldi sono persi.</p><p class="esito">Confermata</p></li>
+<li><h3>Si sceglie ciò che si conosce già</h3><p>Vale per tutte le persone intervistate, e le novità quasi non vengono considerate. Conoscere il tipo di prodotto però non basta: anche le patatine possono contenere glutine o derivati del latte.</p><p class="esito">Confermata</p></li>
+<li><h3>Chi rischia di più evita il distributore</h3><p>C’è chi compra solo acqua e chi continua a usarlo, controllando ogni prodotto prima e dopo l’acquisto.</p><p class="esito parte">Confermata in parte</p></li>
+</ul>
 </div></section>
 
-<section class="band scuro"><div class="in">
-<h2>Cosa dovrà fare il progetto</h2>
-<p>Dai risultati abbiamo ricavato tre indicazioni per la fase di progettazione.</p>
-<div class="righe" style="margin-top:28px">
-<div><h3>Informazioni prima del pagamento</h3><p>Ingredienti e allergeni devono essere consultabili prima di comprare.</p></div>
-<div><h3>Allergeni facili da riconoscere</h3><p>Filtri digitali o indicazioni uguali per tutti i prodotti, visibili sul fronte.</p></div>
-<div><h3>Contaminazione sotto controllo</h3><p>Chi compra deve sapere se un prodotto può essere entrato in contatto con altri ingredienti.</p></div>
-</div>
+<section class="banda chiara"><div class="pagina">
+<h2>Dai risultati ai requisiti</h2>
+<p>Ogni problema emerso diventa un’indicazione per la fase di progettazione.</p>
+<ul class="righe requisiti">
+<li><p>Gli ingredienti si leggono solo dopo aver pagato.</p><div><h3>Informazioni prima del pagamento</h3><p>Ingredienti e allergeni devono essere consultabili prima di comprare.</p></div></li>
+<li><p>Senza un segnale chiaro si rinuncia o si compra sempre lo stesso prodotto.</p><div><h3>Allergeni facili da riconoscere</h3><p>Filtri digitali o indicazioni uguali per tutti i prodotti, visibili sul fronte.</p></div></li>
+<li><p>Anche un prodotto adatto può essere entrato in contatto con altri ingredienti.</p><div><h3>Contaminazione sotto controllo</h3><p>Chi compra deve sapere se il rischio esiste e il distributore deve ridurlo.</p></div></li>
+</ul>
 </div></section>
 
-<section class="band"><div class="in due alto">
-<div>
+<section class="banda scura"><div class="pagina due">
 <h2>A che punto siamo</h2>
-<p>Abbiamo preparato un questionario di 26 domande per verificare i risultati su un gruppo più ampio. Il passo successivo è il prototipo.</p>
-</div>
-<div>
-<h2>Limiti</h2>
-<p>Cinque interviste bastano per far emergere i problemi, non per dire quanto siano diffusi. Nessuna delle persone intervistate, inoltre, ha un'allergia grave: è un gruppo che la ricerca deve ancora ascoltare.</p>
-</div>
+<div><p>Dopo le interviste abbiamo raccolto le risposte a un questionario di 26 domande, per verificare i risultati su un gruppo più ampio. Il passo successivo è il prototipo.</p></div>
 </div></section>
 
-<footer>Progetto universitario. I risultati sono riportati in forma anonima e aggregata.</footer>
+<section class="banda"><div class="pagina">
+<div class="due competenze sola">
+<h2>Competenze acquisite</h2>
+<dl>
+<div><dt>Analisi degli studi</dt><dd>Dalla letteratura a quattro ipotesi da verificare.</dd></div>
+<div><dt>Task analysis</dt><dd>Un’attività quotidiana scomposta in fasi, azioni e ostacoli.</dd></div>
+<div><dt>Interviste con gli utenti</dt><dd>Traccia semi-strutturata, consenso informato e domande legate alle ipotesi.</dd></div>
+<div><dt>Analisi qualitativa</dt><dd>Risposte confrontate per tema e per livello di rischio.</dd></div>
+<div><dt>Progettazione di un questionario</dt><dd>26 domande in sette sezioni, per estendere l’indagine.</dd></div>
+<div><dt>Definizione dei requisiti</dt><dd>Dai problemi emersi alle indicazioni per il prototipo.</dd></div>
+</dl>
+</div>
+</div></section>
+</main>
+
+<section class="banda chiusura scura" aria-label="Contatti"><div class="pagina">
+<div><h2>Cerco uno stage in UX/UI design.</h2><a class="azione" href="../index.html#contatti">Contattami</a></div>
+<a href="../index.html" style="font-weight:800">Tutti i progetti</a>
+</div></section>
+<footer><div class="pagina">Progetto universitario. I risultati sono riportati in forma anonima e aggregata.</div></footer>
 </body>
 </html>

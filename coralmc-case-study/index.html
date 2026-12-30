@@ -3,103 +3,146 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CoralMC Stats, le statistiche dei giocatori</title>
-<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<title>CoralMC Stats, case study di Luigi Zinni</title>
+<meta name="description" content="App Android per consultare classifiche e statistiche dei giocatori di CoralMC, un server di Minecraft: progettazione e sviluppo dell’interfaccia.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="CoralMC Stats, case study di Luigi Zinni">
+<meta property="og:description" content="App Android per consultare classifiche e statistiche dei giocatori di CoralMC, un server di Minecraft: progettazione e sviluppo dell’interfaccia.">
+<meta property="og:url" content="https://luigizinni.github.io/coralmc-case-study/">
+<meta property="og:image" content="https://luigizinni.github.io/coralmc-case-study/img/anteprima.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/icona.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../img/icona.png">
+<meta name="theme-color" content="#edc57f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@500;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../case-study.css">
 <style>
-:root{color-scheme:light;--blu:#00476d;--sabbia:#edc57f;--chiaro:#f3f7f9;--testo:#0d2a3a;--linea:#c3d4dd}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--chiaro);color:var(--testo);font:18px/1.6 Roboto,system-ui,sans-serif}
-h1{font:500 clamp(40px,5.6vw,70px)/1.05 "Pixelify Sans",Roboto,sans-serif;margin:0;text-wrap:balance}
-h2{font-size:clamp(26px,3vw,36px);line-height:1.15;margin:0 0 .5em;text-wrap:balance}
-h3{font-size:20px;line-height:1.3;margin:0 0 .3em}
-p{margin:0 0 1em;max-width:62ch}
-img{display:block;width:100%;height:auto}
-figure{margin:0}
-.band{padding:clamp(44px,6vw,88px) max(5vw,18px)}
-.in{max-width:1180px;margin:auto}
-.apre{background:var(--blu);color:#fff}
-.apre .in{display:grid;grid-template-columns:1fr 300px;gap:clamp(28px,6vw,96px);align-items:center}
-.apre p{font-size:20px;margin:24px 0 0}
-section.band+section.band:not(.sabbia){padding-top:0}
-.sabbia{background:var(--sabbia)}
-.sabbia+section.band:not(.sabbia){padding-top:clamp(44px,6vw,88px)!important}
-.due{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px)}
-dl{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin:0;padding-bottom:36px;border-bottom:1px solid var(--linea)}
-dt{font-size:15px}
-dd{margin:2px 0 0;font-weight:700;line-height:1.45}
-.fila{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:28px}
-.fila figure{display:grid;grid-template-rows:subgrid;grid-row:span 2;row-gap:16px}
-.fila img{max-width:270px}
-.ingresso{grid-template-columns:repeat(3,1fr)}
-figcaption{font-size:16px;line-height:1.45}
-footer{font-size:15px;padding:28px max(5vw,18px)}
-@media(max-width:760px){.apre .in,.due{grid-template-columns:1fr}.apre img{max-width:230px;margin:auto}dl,.fila{grid-template-columns:1fr 1fr}.fila{column-gap:16px;row-gap:16px}.fila figure{margin-bottom:28px}}
-.casa{max-width:1180px;margin:0 auto 40px;font-size:16px}.casa a{color:inherit;text-underline-offset:4px}
+:root{--base:#edc57f;--scuro:#00476d;--chiaro:#f3f7f9}
+.scura{--fondo:#00476d;--testo:#f3f7f9}
+.chiara{--fondo:#f3f7f9;--testo:#00476d}
+.telefoni{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--salto)}
+.telefoni figure,.accesso li{display:grid;grid-template-rows:subgrid;grid-row:span 3;row-gap:0}
+.telefoni figcaption{display:contents}
+.telefoni h2{font-size:clamp(22px,1.8vw,26px);line-height:1.2;letter-spacing:-.015em}
+.telefoni p{margin:6px 0 22px}
+.telefoni img,.accesso img{max-width:340px;border-radius:0}
+.scelte{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,4vw,64px) clamp(36px,6vw,104px);margin-top:48px}
+.scelte p{margin-top:10px}
+.stati{margin-top:48px}
+.stati p{margin-top:10px}
+.palette{display:grid;grid-template-columns:1fr 1fr;border-radius:6px;overflow:hidden;font-weight:800}
+.palette span{padding:clamp(96px,11vw,170px) 20px 18px;background:var(--scuro);color:var(--chiaro)}
+.palette span+span{background:var(--base);color:var(--scuro)}
+.sola{margin:0;padding:0;border:0}
+@media(max-width:820px){
+  .telefoni{grid-template-columns:1fr 1fr;row-gap:0}
+  .telefoni img{margin-bottom:44px}
+  .accesso img{max-width:260px}
+  .scelte{grid-template-columns:1fr}
+  .stati{gap:32px}
+}
 </style>
 </head>
 <body>
-
-<header class="band apre">
-<nav class="casa"><a href="../index.html">← Tutti i progetti</a></nav>
-<div class="in">
+<header class="pagina" style="padding-bottom:var(--aria)">
+<nav class="nav" aria-label="Navigazione"><a href="../index.html">Tutti i progetti</a><a href="../index.html#contatti">Contatti</a></nav>
+<div class="apertura">
 <div>
-<h1>Le statistiche di CoralMC sul telefono</h1>
-<p>Un'app Android per vedere classifiche e risultati dei giocatori di CoralMC, un server di Minecraft.</p>
+<h1>CoralMC Stats, le statistiche di gioco sul telefono</h1>
+<p>Un’app Android per consultare classifiche e risultati dei giocatori di CoralMC, un server di Minecraft.</p>
 </div>
-<img src="img/classifica.png" width="568" height="1200" alt="Classifica dei giocatori ordinata per vittorie">
-</div></header>
-
-<section class="band"><div class="in"><dl>
-<div><dt>Contesto</dt><dd>Corso di Programmazione Dispositivi Mobili, Informatica, Milano-Bicocca, 2024/25</dd></div>
-<div><dt>Team</dt><dd>4 persone</dd></div>
-<div><dt>Strumenti</dt><dd>Android, Java, Firebase</dd></div>
-<div><dt>Stato</dt><dd>Concluso, app funzionante</dd></div>
-</dl></div></section>
-
-<section class="band"><div class="in due">
-<div>
-<h2>Il problema</h2>
-<p>Chi gioca su CoralMC vuole controllare i propri risultati e confrontarli con quelli degli altri. L'app li raccoglie in un posto solo, anche lontano dal computer.</p>
-</div>
-<div>
+<div class="scheda">
 <h2>Il mio ruolo</h2>
-<p>Nel gruppo ho lavorato soprattutto sull'interfaccia: la schermata di registrazione, il carattere in stile Minecraft, la ricerca e le schede dei giocatori seguiti.</p>
-<p>Ho anche sistemato la barra in alto e il profilo, che finivano sotto la fotocamera del telefono.</p>
+<dl>
+<div><dt>In gruppo</dt><dd>Progettazione e sviluppo dell’app, in un team di 4 persone.</dd></div>
+<div><dt>In autonomia</dt><dd>Sviluppo in Java e interfaccia: prima versione della registrazione, ricerca, schede dei giocatori seguiti e carattere in stile Minecraft.</dd></div>
+<div><dt>Contesto</dt><dd>Corso di Programmazione Dispositivi Mobili, Informatica, Università di Milano-Bicocca, 2024/25</dd></div>
+<div><dt>Strumenti</dt><dd>Java, Android Studio, Firebase</dd></div>
+</dl>
+</div>
+</div>
+<div class="telefoni">
+<figure><figcaption><h2>Seguiti</h2><p>I giocatori salvati, da ritrovare subito.</p></figcaption><img src="img/seguiti.webp" width="568" height="1200" alt="Elenco dei giocatori seguiti, con il loro livello"></figure>
+<figure><figcaption><h2>Classifica</h2><p>Ordinata per livello, vittorie o uccisioni.</p></figcaption><img src="img/classifica.webp" width="568" height="1200" alt="Classifica con tre schede: Livello, Vittorie e Kills"></figure>
+<figure><figcaption><h2>Ricerca</h2><p>Basta il nome per trovare un giocatore.</p></figcaption><img src="img/ricerca.webp" width="568" height="1200" alt="Schermata di ricerca, con un campo per il nome del giocatore"></figure>
+<figure><figcaption><h2>Profilo</h2><p>Le statistiche del proprio personaggio.</p></figcaption><img src="img/profilo.webp" width="568" height="1200" alt="Profilo di un giocatore, con livello e statistiche"></figure>
+</div>
+</header>
+
+<main>
+<section class="banda scura"><div class="pagina due">
+<h2>Risultati e confronti in un posto solo</h2>
+<div>
+<p>Chi gioca su CoralMC vuole controllare i propri risultati e confrontarli con quelli degli altri. L’app li porta sul telefono, anche lontano dal computer.</p>
+<p>La navigazione segue questi due bisogni. La barra in basso porta alle quattro sezioni principali, e il cuore accanto a ogni nome salva un giocatore tra i seguiti.</p>
 </div>
 </div></section>
 
-<section class="band sabbia"><div class="in">
-<h2>Quattro sezioni, sempre a portata di pollice</h2>
-<p>La barra in basso porta alle quattro parti principali dell'app.</p>
-<div class="fila">
-<figure><figcaption><h3>Seguiti</h3>I giocatori salvati, per ritrovarli subito.</figcaption><img src="img/seguiti.png" width="568" height="1200" alt="Elenco dei giocatori seguiti con il loro livello"></figure>
-<figure><figcaption><h3>Classifica</h3>Per livello, vittorie o uccisioni. Il cuore salva un giocatore.</figcaption><img src="img/classifica.png" width="568" height="1200" alt="Classifica con tre schede: Livello, Vittorie, Kills"></figure>
-<figure><figcaption><h3>Ricerca</h3>Basta il nome per trovare un giocatore.</figcaption><img src="img/ricerca.png" width="568" height="1200" alt="Schermata di ricerca con un campo per il nome del giocatore"></figure>
-<figure><figcaption><h3>Profilo</h3>Le proprie statistiche, con il personaggio in evidenza.</figcaption><img src="img/profilo.png" width="568" height="1200" alt="Profilo di un giocatore con livello e statistiche"></figure>
-</div>
-</div></section>
-
-<section class="band"><div class="in">
+<section class="banda chiara"><div class="pagina">
 <h2>Il primo accesso</h2>
-<p>Dopo l'accesso si collega il proprio nome di gioco. Da quel momento le statistiche sono a un tocco di distanza.</p>
-<div class="fila ingresso">
-<figure><figcaption><h3>Accesso</h3>Con email o con Google.</figcaption><img src="img/login.png" width="568" height="1200" alt="Schermata di accesso"></figure>
-<figure><figcaption><h3>Registrazione</h3>Uno sfondo diverso la distingue dall'accesso.</figcaption><img src="img/register.png" width="568" height="1200" alt="Schermata di registrazione su sfondo viola"></figure>
-<figure><figcaption><h3>Nome di gioco</h3>Si può cambiare in qualsiasi momento.</figcaption><img src="img/nickname.png" width="568" height="1200" alt="Schermata per inserire il proprio nickname"></figure>
+<p>Tre passaggi, dall’account al proprio profilo di gioco.</p>
+<ol class="tre fasi accesso">
+<li><h3>Accesso</h3><p>Con email e password, oppure con Google.</p><img src="img/login.webp" width="568" height="1200" loading="lazy" alt="Schermata di accesso, con email, password e pulsante per Google"></li>
+<li><h3>Registrazione</h3><p>Stessa struttura dell’accesso, con uno sfondo diverso che la distingue.</p><img src="img/register.webp" width="568" height="1200" loading="lazy" alt="Schermata di registrazione su sfondo viola"></li>
+<li><h3>Nome di gioco</h3><p>Si collega una volta sola e si può cambiare in qualsiasi momento.</p><img src="img/nickname.webp" width="568" height="1200" loading="lazy" alt="Schermata per inserire il proprio nome di gioco"></li>
+</ol>
+</div></section>
+
+<section class="banda"><div class="pagina">
+<h2>Le parti che ho curato</h2>
+<div class="scelte">
+<div><h3>Registrazione</h3><p>Ho impostato la prima versione della schermata, riprendendo la struttura di quella di accesso.</p></div>
+<div><h3>Ricerca</h3><p>Una sola azione al centro: un titolo che spiega cosa si può fare, un campo e un pulsante.</p></div>
+<div><h3>Giocatori seguiti</h3><p>Ogni scheda mostra il nome in evidenza, il livello e il cuore per smettere di seguire.</p></div>
+<div><h3>Adattamento allo schermo</h3><p>La barra in alto e il profilo finivano sotto la fotocamera del telefono: ho corretto gli spazi.</p></div>
 </div>
 </div></section>
 
-<section class="band"><div class="in due">
+<section class="banda chiara"><div class="pagina due">
 <div>
-<h2>Lo stile</h2>
-<p>I colori vengono dal logo del server. Il carattere a pixel richiama il gioco nei titoli e nei nomi, mentre Roboto tiene leggibili numeri ed etichette.</p>
+<h2>Colori e caratteri</h2>
+<p>Blu e sabbia vengono dal logo del server. Il carattere di Minecraft, che ho aggiunto io, richiama il gioco nei titoli e nei nomi dei giocatori. Roboto mantiene leggibili numeri ed etichette.</p>
 </div>
-<div>
-<h2>Cosa resta da fare</h2>
-<p>L'app copre le funzioni di base. Tra le idee per il seguito c'erano le statistiche di tutte le modalità, lo stato online dei giocatori e una sezione per eventi e tornei.</p>
+<div class="palette"><span>Blu<br>#00476D</span><span>Sabbia<br>#EDC57F</span></div>
+</div></section>
+
+<section class="banda scura"><div class="pagina">
+<h2>Attese, errori e assenza di rete</h2>
+<p>I dati arrivano da servizi esterni, quindi l’interfaccia prevede anche i momenti in cui mancano.</p>
+<div class="tre stati">
+<div><h3>Durante il caricamento</h3><p>Sagome animate occupano il posto dei contenuti in arrivo.</p></div>
+<div><h3>Senza connessione</h3><p>I dati già scaricati restano consultabili. Se non ci sono, l’app avvisa che manca la rete.</p></div>
+<div><h3>Quando qualcosa non va</h3><p>Messaggi specifici, per esempio per una password sbagliata o un account già registrato.</p></div>
 </div>
 </div></section>
 
-<footer>Progetto universitario. Minecraft e CoralMC appartengono ai rispettivi proprietari.</footer>
+<section class="banda"><div class="pagina">
+<div class="due">
+<h2>Risultato e sviluppi</h2>
+<div><p>L’app è funzionante e copre le funzioni di base. Tra gli sviluppi previsti dal gruppo ci sono le statistiche di tutte le modalità di gioco, lo stato online dei giocatori e una sezione per eventi e tornei.</p></div>
+</div>
+<div class="due competenze">
+<h2>Competenze acquisite</h2>
+<dl>
+<div><dt>Sviluppo Android in Java</dt><dd>Dalla progettazione delle schermate al codice dell’app.</dd></div>
+<div><dt>Design per dispositivi mobili</dt><dd>Barra di navigazione, gerarchia dei contenuti e spazi adatti allo schermo.</dd></div>
+<div><dt>Identità visiva</dt><dd>Colori e caratteri coerenti con il mondo del gioco.</dd></div>
+<div><dt>Stati dell’interfaccia</dt><dd>Caricamento, errori e assenza di connessione.</dd></div>
+<div><dt>Sviluppo in gruppo</dt><dd>Lavoro in 4 sullo stesso codice, con Git e GitHub.</dd></div>
+</dl>
+</div>
+</div></section>
+</main>
+
+<section class="banda chiusura scura" aria-label="Contatti"><div class="pagina">
+<div><h2>Cerco uno stage in UX/UI design.</h2><a class="azione" href="../index.html#contatti">Contattami</a></div>
+<a href="../index.html" style="font-weight:800">Tutti i progetti</a>
+</div></section>
+<footer><div class="pagina">Progetto universitario. Minecraft e CoralMC appartengono ai rispettivi proprietari.</div></footer>
 </body>
 </html>

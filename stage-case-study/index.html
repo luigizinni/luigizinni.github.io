@@ -3,95 +3,149 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Agenti AI per le decisioni cliniche</title>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;700;800&display=swap" rel="stylesheet">
+<title>Agenti AI per le decisioni cliniche, case study di Luigi Zinni</title>
+<meta name="description" content="Stage e tesi in Informatica: progettazione e sviluppo di un prototipo che applica le linee guida di cardiologia a un caso clinico e ne mostra anche le obiezioni.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="Agenti AI per le decisioni cliniche, case study di Luigi Zinni">
+<meta property="og:description" content="Stage e tesi in Informatica: progettazione e sviluppo di un prototipo che applica le linee guida di cardiologia a un caso clinico e ne mostra anche le obiezioni.">
+<meta property="og:url" content="https://luigizinni.github.io/stage-case-study/">
+<meta property="og:image" content="https://luigizinni.github.io/stage-case-study/img/anteprima.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/icona.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../img/icona.png">
+<meta name="theme-color" content="#a82e45">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@500;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../case-study.css">
 <style>
-:root{color-scheme:light;--scuro:#3a1420;--rosso:#a82e45;--chiaro:#fbf6f4;--linea:#e2d0cd}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--chiaro);color:var(--scuro);font:18px/1.6 Figtree,system-ui,sans-serif}
-h1,h2{font-weight:800;line-height:1.1;letter-spacing:-.02em;margin:0;text-wrap:balance}
-h1{font-size:clamp(36px,5.2vw,64px);max-width:18ch}
-h2{font-size:clamp(26px,3vw,38px);margin-bottom:.5em}
-h3{font-size:20px;line-height:1.3;margin:0 0 .3em}
-p{margin:0 0 1em;max-width:64ch}
-img{display:block;width:100%;height:auto;border-radius:10px}
-figure{margin:0}
-figcaption{margin-bottom:14px;max-width:64ch}
-.band{padding:clamp(44px,6vw,88px) max(5vw,18px)}
-.in{max-width:1180px;margin:auto}
-.scuro{background:var(--scuro);color:var(--chiaro)}
-header p{font-size:20px;margin:24px 0 0}
-section.band:not(.scuro)+section.band:not(.scuro){padding-top:0}
-.due{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px)}
-dl{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin:0;padding-bottom:36px;border-bottom:1px solid var(--linea)}
-dt{font-size:15px}
-dd{margin:2px 0 0;font-weight:700;line-height:1.45}
-ol{list-style:none;counter-reset:n;display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin:28px 0 0;padding:0}
-li{counter-increment:n;border-top:3px solid var(--rosso);padding-top:14px}
-li::before{content:counter(n);font-weight:800;color:var(--rosso)}
-li p{margin:0}
-footer{font-size:15px;padding:28px max(5vw,18px)}
-@media(max-width:760px){.due,ol{grid-template-columns:1fr}dl{grid-template-columns:1fr 1fr}}
-.casa{max-width:1180px;margin:0 auto 40px;font-size:16px}.casa a{color:inherit;text-underline-offset:4px}
+:root{--base:#a82e45;--scuro:#3a1420;--chiaro:#fbf6f4;--testo:#fff}
+body{color:#fff}
+.scura{--fondo:#3a1420;--testo:#fbf6f4}
+.chiara{--fondo:#fbf6f4;--testo:#3a1420}
+.schermata figcaption{margin-bottom:18px;max-width:60ch}
+.schermata>a{display:block}
+.percorso{margin:clamp(40px,4vw,64px) 0}
+.percorso svg{display:block;width:100%;height:auto;font-family:inherit}
+.percorso .stretto{display:none}
+.quattro{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--salto)}
+.quattro p,.scelte p{margin-top:10px}
+.pesi{list-style:none;margin:0;padding:0;display:grid;gap:28px}
+.pesi li{display:grid;grid-template-columns:1fr auto;gap:0 20px;font-size:clamp(19px,1.6vw,23px);font-weight:800;line-height:1.3}
+.pesi li::after{content:"";grid-column:1/-1;grid-row:2;height:20px;margin:10px 0;border-radius:4px;background:linear-gradient(var(--base),var(--base)) 0/calc(var(--v)*1%*100/30) no-repeat}
+.pesi p{grid-column:1/-1;font-size:18px;font-weight:500}
+.scelte{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,4vw,64px) clamp(36px,6vw,104px);margin-top:48px}
+@media(max-width:1100px){.quattro{grid-template-columns:1fr 1fr;row-gap:40px}}
+@media(max-width:700px){
+  .percorso .largo{display:none}
+  .percorso .stretto{display:block;max-width:420px}
+  .quattro,.scelte{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
-
-<header class="band scuro">
-<nav class="casa"><a href="../index.html">← Tutti i progetti</a></nav>
-<div class="in">
+<header class="pagina" style="padding-bottom:var(--aria)">
+<nav class="nav" aria-label="Navigazione"><a href="../index.html">Tutti i progetti</a><a href="../index.html#contatti">Contatti</a></nav>
+<div class="apertura">
+<div>
 <h1>Agenti AI per le decisioni cliniche</h1>
-<p>Un prototipo che applica le linee guida di cardiologia al caso di un paziente e propone una raccomandazione, mostrando anche i dubbi che la accompagnano.</p>
-</div></header>
-
-<section class="band"><div class="in"><dl>
-<div><dt>Contesto</dt><dd>Stage della laurea triennale in Informatica, Milano-Bicocca</dd></div>
-<div><dt>Periodo</dt><dd>Marzo-giugno 2025</dd></div>
-<div><dt>Strumenti</dt><dd>Python, AutoGen, Gradio, LM Studio</dd></div>
-<div><dt>Stato</dt><dd>Prototipo concluso</dd></div>
-</dl></div></section>
-
-<section class="band"><div class="in due">
-<div>
-<h2>Il problema</h2>
-<p>Un'AI che dà una sola risposta può sembrare sicura anche quando sbaglia. In medicina serve vedere anche i dubbi e sapere da dove arriva un consiglio.</p>
+<p>Un prototipo che applica le linee guida di cardiologia al caso di un paziente e propone una raccomandazione insieme alle obiezioni.</p>
 </div>
-<div>
+<div class="scheda">
 <h2>Il mio ruolo</h2>
-<p>Ho sviluppato il sistema: i ruoli degli agenti, le loro istruzioni, il calcolo della classifica e una semplice interfaccia web per usarlo senza il terminale.</p>
+<dl>
+<div><dt>In autonomia</dt><dd>Requisiti, scelta delle tecnologie, progettazione e sviluppo del sistema e dell’interfaccia web.</dd></div>
+<div><dt>Contesto</dt><dd>Stage e tesi della laurea triennale in Informatica, Università di Milano-Bicocca</dd></div>
+<div><dt>Periodo</dt><dd>Stage da marzo a giugno 2025, laurea a luglio 2025</dd></div>
+<div><dt>Strumenti</dt><dd>Python, AutoGen, Gradio, LM Studio</dd></div>
+</dl>
+</div>
+</div>
+<figure class="schermata">
+<figcaption>A sinistra il caso clinico, a destra la raccomandazione con le obiezioni. <a href="img/interfaccia.webp">Apri la schermata intera</a></figcaption>
+<a href="img/interfaccia.webp" tabindex="-1"><img src="img/interfaccia.webp" width="1279" height="670" alt="Interfaccia web con il caso clinico a sinistra e il risultato dell’analisi a destra"></a>
+</figure>
+</header>
+
+<main>
+<section class="banda chiara"><div class="pagina due">
+<h2>Un consiglio va anche messo in discussione</h2>
+<div>
+<p>Un sistema di AI può sembrare sicuro anche quando sbaglia. In medicina serve capire da dove arriva un consiglio e quali dubbi lo accompagnano, per decidere se fidarsi.</p>
+<p>Il prototipo è pensato come supporto a un team di cardiologia, per una sola patologia: la stenosi aortica. La decisione resta al medico.</p>
 </div>
 </div></section>
 
-<section class="band"><div class="in">
-<h2>Come arriva a una raccomandazione</h2>
-<p>Due squadre analizzano lo stesso paziente con linee guida diverse. In ognuna lavorano un esperto e un avvocato del diavolo.</p>
-<ol>
-<li><h3>L'esperto</h3><p>Dice quali linee guida si applicano al paziente e perché.</p></li>
-<li><h3>L'avvocato del diavolo</h3><p>Critica l'analisi dell'esperto: cerca rischi, dubbi e informazioni mancanti.</p></li>
-<li><h3>La classifica</h3><p>Le linee guida delle due squadre ricevono un punteggio in base a forza, prove, anno e area di validità.</p></li>
-<li><h3>La decisione</h3><p>Mostra la linea guida più alta in classifica insieme alle obiezioni.</p></li>
+<section class="banda scura"><div class="pagina">
+<h2>Dal caso clinico alla raccomandazione</h2>
+<p>Due squadre analizzano lo stesso paziente, ognuna con le proprie linee guida.</p>
+<div class="percorso"><svg class="largo" viewBox="0 0 1200 400" role="img" aria-label="Il caso clinico va a due squadre. In ognuna lavorano un esperto e un avvocato del diavolo. I risultati confluiscono nella classifica e poi nella decisione."><path stroke="#fbf6f4" stroke-width="18" fill="none" stroke-linejoin="round" d="M34 200H150L240 90H770L860 200H1130M150 200L240 310H770L860 200"/><circle cx="34" cy="200" r="20" fill="#3a1420" stroke="#fbf6f4" stroke-width="12"/><text x="8" y="256" font-size="22" font-weight="800" text-anchor="start" fill="#fbf6f4">Caso clinico</text><circle cx="300" cy="90" r="20" fill="#3a1420" stroke="#fbf6f4" stroke-width="12"/><circle cx="500" cy="90" r="20" fill="#3a1420" stroke="#fbf6f4" stroke-width="12"/><text x="274" y="48" font-size="18" font-weight="500" text-anchor="start" fill="#fbf6f4">Squadra 1</text><text x="274" y="148" font-size="22" font-weight="800" text-anchor="start" fill="#fbf6f4">Esperto</text><text x="474" y="148" font-size="22" font-weight="800" text-anchor="start" fill="#fbf6f4">Avvocato del diavolo</text><circle cx="300" cy="310" r="20" fill="#3a1420" stroke="#fbf6f4" stroke-width="12"/><circle cx="500" cy="310" r="20" fill="#3a1420" stroke="#fbf6f4" stroke-width="12"/><text x="274" y="268" font-size="18" font-weight="500" text-anchor="start" fill="#fbf6f4">Squadra 2</text><text x="274" y="368" font-size="22" font-weight="800" text-anchor="start" fill="#fbf6f4">Esperto</text><text x="474" y="368" font-size="22" font-weight="800" text-anchor="start" fill="#fbf6f4">Avvocato del diavolo</text><circle cx="930" cy="200" r="20" fill="#3a1420" stroke="#fbf6f4" stroke-width="12"/><text x="904" y="256" font-size="22" font-weight="800" text-anchor="start" fill="#fbf6f4">Classifica</text><circle cx="1130" cy="200" r="20" fill="#fbf6f4" stroke="#fbf6f4" stroke-width="12"/><text x="1192" y="256" font-size="22" font-weight="800" text-anchor="end" fill="#fbf6f4">Decisione</text></svg><svg class="stretto" viewBox="0 0 360 640" role="img" aria-label="Il caso clinico va a due squadre. In ognuna lavorano un esperto e un avvocato del diavolo. I risultati confluiscono nella classifica e poi nella decisione."><path stroke="#fbf6f4" stroke-width="12" fill="none" stroke-linejoin="round" d="M135 30V90L50 150V370L135 440V600M135 90L220 150V370L135 440"/><circle cx="135" cy="30" r="14" fill="#3a1420" stroke="#fbf6f4" stroke-width="12"/><text x="167" y="37" font-size="19" font-weight="800" text-anchor="start" fill="#fbf6f4">Caso clinico</text><circle cx="50" cy="190" r="14" fill="#3a1420" stroke="#fbf6f4" stroke-width="12"/><circle cx="50" cy="310" r="14" fill="#3a1420" stroke="#fbf6f4" stroke-width="12"/><text x="78" y="176" font-size="15" font-weight="500" text-anchor="start" fill="#fbf6f4">Squadra 1</text><text x="78" y="198" font-size="18" font-weight="800" text-anchor="start" fill="#fbf6f4">Esperto</text><text x="78" y="306" font-size="18" font-weight="800" text-anchor="start" fill="#fbf6f4">Avvocato</text><text x="78" y="327" font-size="18" font-weight="800" text-anchor="start" fill="#fbf6f4">del diavolo</text><circle cx="220" cy="190" r="14" fill="#3a1420" stroke="#fbf6f4" stroke-width="12"/><circle cx="220" cy="310" r="14" fill="#3a1420" stroke="#fbf6f4" stroke-width="12"/><text x="248" y="176" font-size="15" font-weight="500" text-anchor="start" fill="#fbf6f4">Squadra 2</text><text x="248" y="198" font-size="18" font-weight="800" text-anchor="start" fill="#fbf6f4">Esperto</text><text x="248" y="306" font-size="18" font-weight="800" text-anchor="start" fill="#fbf6f4">Avvocato</text><text x="248" y="327" font-size="18" font-weight="800" text-anchor="start" fill="#fbf6f4">del diavolo</text><circle cx="135" cy="490" r="14" fill="#3a1420" stroke="#fbf6f4" stroke-width="12"/><text x="167" y="497" font-size="19" font-weight="800" text-anchor="start" fill="#fbf6f4">Classifica</text><circle cx="135" cy="600" r="14" fill="#fbf6f4" stroke="#fbf6f4" stroke-width="12"/><text x="167" y="607" font-size="19" font-weight="800" text-anchor="start" fill="#fbf6f4">Decisione</text></svg></div>
+<div class="quattro">
+<div><h3>Esperto</h3><p>Valuta quali linee guida si applicano al paziente e spiega perché.</p></div>
+<div><h3>Avvocato del diavolo</h3><p>Esamina le stesse linee guida in modo indipendente e cerca rischi, dubbi e informazioni mancanti.</p></div>
+<div><h3>Classifica</h3><p>Ordina le linee guida delle due squadre con un punteggio calcolato.</p></div>
+<div><h3>Decisione</h3><p>Riporta la prima in classifica insieme alle obiezioni che la riguardano.</p></div>
+</div>
+</div></section>
+
+<section class="banda chiara"><div class="pagina due">
+<div>
+<h2>Una classifica che si può verificare</h2>
+<p>Il punteggio non è affidato al giudizio dell’AI: lo calcola una formula, con quattro criteri e pesi stabiliti in anticipo. A parità di dati, il calcolo dà sempre lo stesso risultato.</p>
+</div>
+<ul class="pesi">
+<li style="--v:30"><span>Forza della raccomandazione</span><b>30%</b><p>Quanto è netto il beneficio atteso.</p></li>
+<li style="--v:30"><span>Livello delle prove</span><b>30%</b><p>Da studi clinici controllati a opinioni di esperti.</p></li>
+<li style="--v:20"><span>Anno</span><b>20%</b><p>Le linee guida più recenti valgono di più.</p></li>
+<li style="--v:20"><span>Area di validità</span><b>20%</b><p>Internazionale, nazionale o locale.</p></li>
+</ul>
+</div></section>
+
+<section class="banda"><div class="pagina">
+<h2>Le scelte dell’interfaccia</h2>
+<p>Il sistema funzionava solo da terminale. L’interfaccia web lo rende utilizzabile senza conoscere il codice.</p>
+<div class="scelte">
+<div><h3>Caso e risultato affiancati</h3><p>Il testo del paziente resta visibile mentre si legge la raccomandazione.</p></div>
+<div><h3>Prima la sintesi, poi i dettagli</h3><p>Il dialogo completo tra gli agenti e la classifica si aprono solo su richiesta.</p></div>
+<div><h3>Linee guida modificabili</h3><p>Una seconda scheda mostra le linee guida assegnate alle due squadre e permette di cambiarle.</p></div>
+<div><h3>Attese ed errori</h3><p>Durante l’analisi il pulsante si disattiva. Se il caso manca o le linee guida hanno un errore, un messaggio lo spiega.</p></div>
+</div>
+</div></section>
+
+<section class="banda chiara"><div class="pagina">
+<h2>Dallo studio al prototipo</h2>
+<ol class="tre fasi">
+<li><h3>Studio e confronto</h3><p>Ricerca sui sistemi con più agenti e confronto di nove strumenti per realizzarli. La scelta è caduta su AutoGen, per la flessibilità e la documentazione.</p></li>
+<li><h3>Requisiti</h3><p>Funzioni ordinate per priorità con il metodo MoSCoW. Tra quelle indispensabili c’era la trasparenza del dialogo tra gli agenti.</p></li>
+<li><h3>Sviluppo</h3><p>Prima il sistema da terminale, provato e corretto più volte, poi l’interfaccia web. I modelli funzionano in locale con LM Studio, quindi il caso clinico non viene inviato a servizi esterni.</p></li>
 </ol>
 </div></section>
 
-<section class="band scuro"><div class="in">
-<h2>L'interfaccia</h2>
-<figure>
-<figcaption>A sinistra si inserisce il caso, a destra compaiono la raccomandazione e le obiezioni. Il dialogo completo tra gli agenti si apre solo se serve.</figcaption>
-<img src="img/interfaccia.jpg" width="1279" height="670" alt="Interfaccia web con il caso clinico a sinistra e il risultato dell'analisi a destra">
-</figure>
-</div></section>
-
-<section class="band"><div class="in due">
-<div>
-<h2>I dati restano sul computer</h2>
-<p>I modelli funzionano in locale, quindi il caso clinico non viene inviato a servizi esterni.</p>
+<section class="banda"><div class="pagina">
+<div class="due">
+<h2>Risultato e sviluppi</h2>
+<div><p>Il prototipo è funzionante ed è stato presentato nella tesi di laurea. È un progetto di ricerca, non uno strumento per decidere cure reali.</p><p>Tra gli sviluppi ci sono i pesi della classifica regolabili dal medico, il caricamento di referti e l’inserimento dei valori degli esami in campi dedicati.</p></div>
 </div>
-<div>
-<h2>I limiti</h2>
-<p>È un prototipo di ricerca, provato su casi d'esempio di una sola malattia. Non è uno strumento per decidere cure reali.</p>
+<div class="due competenze">
+<h2>Competenze acquisite</h2>
+<dl>
+<div><dt>Analisi dei requisiti</dt><dd>Raccolta e priorità con il metodo MoSCoW.</dd></div>
+<div><dt>Progettazione di sistemi con AI</dt><dd>Ruoli, istruzioni e collaborazione tra più agenti.</dd></div>
+<div><dt>Trasparenza dell’AI</dt><dd>Risultati accompagnati da motivazioni, obiezioni e criteri di calcolo.</dd></div>
+<div><dt>Sviluppo in Python</dt><dd>Codice modulare, modelli in locale con LM Studio e versioni gestite con Git.</dd></div>
+<div><dt>Interfacce per sistemi complessi</dt><dd>Sintesi in primo piano e dettagli su richiesta.</dd></div>
+</dl>
 </div>
 </div></section>
+</main>
 
-<footer>Progetto universitario. Il caso clinico mostrato è un esempio.</footer>
+<section class="banda chiusura scura" aria-label="Contatti"><div class="pagina">
+<div><h2>Cerco uno stage in UX/UI design.</h2><a class="azione" href="../index.html#contatti">Contattami</a></div>
+<a href="../index.html" style="font-weight:800">Tutti i progetti</a>
+</div></section>
+<footer><div class="pagina">Progetto universitario. Il caso clinico mostrato è un esempio.</div></footer>
 </body>
 </html>

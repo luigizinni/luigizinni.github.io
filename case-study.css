@@ -1,0 +1,106 @@
+/* Stile comune dei case study. Ogni pagina definisce --base, --scuro, --chiaro e le proprie bande */
+:root{color-scheme:light;
+  --margine:max(4vw,20px);--linea:20px;--anello:52px;--aria:clamp(64px,8vw,128px);--salto:clamp(20px,2.6vw,44px);--fondo:var(--base);--testo:var(--scuro)}
+*,::before,::after{box-sizing:border-box}
+*{min-width:0}
+body{margin:0;background:var(--base);color:var(--scuro);font:500 18px/1.55 Onest,system-ui,sans-serif;overflow-x:clip}
+::selection{background:var(--testo);color:var(--fondo)}
+h1,h2,h3,p,figure,dl,dd,ol{margin:0;padding:0}
+h1,h2,h3{font-weight:800;text-wrap:balance}
+h1{font-size:clamp(40px,4.4vw,70px);line-height:1;letter-spacing:-.03em;max-width:11em}
+h2{font-size:clamp(32px,3.6vw,56px);line-height:1.05;letter-spacing:-.03em}
+h3{font-size:clamp(22px,1.8vw,26px);line-height:1.2;letter-spacing:-.015em}
+p{max-width:60ch}
+p+p{margin-top:1em}
+h2+p{margin-top:20px}
+img{display:block;width:100%;height:auto;border-radius:6px}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:2px}
+a:hover{text-decoration-thickness:4px}
+:focus-visible{outline:3px solid var(--testo);outline-offset:5px;border-radius:4px}
+
+.banda{background:var(--fondo);color:var(--testo);padding:var(--aria) 0}
+.pagina{max-width:1600px;margin:auto;padding:0 var(--margine)}
+.due{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,104px);align-items:start}
+.tre{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--salto);align-items:start}
+
+.avviso{--av-fondo:var(--scuro);background:var(--av-fondo);color:var(--base);font-size:18px;line-height:1.4}
+.avviso::after{content:"";display:block;height:14px;background:repeating-linear-gradient(-45deg,currentColor 0 14px,transparent 14px 28px)}
+.avviso>div{display:flex;align-items:center;gap:18px;padding:16px max(var(--margine),calc((100vw - 1600px)/2 + var(--margine)))}
+.avviso svg{flex:none;width:44px;height:auto}
+.avviso p{margin:0;max-width:none}
+.avviso strong{display:block;font-size:22px;line-height:1.2}
+.avviso small{display:block;margin-top:4px;font-size:13px}
+.nav{display:flex;justify-content:space-between;gap:20px;padding:24px 0;font-weight:800}
+.apertura{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,64px);align-items:start;padding:clamp(12px,1.4vw,24px) 0 clamp(36px,3.4vw,56px)}
+.apertura h1+p{font-size:clamp(19px,1.6vw,23px);line-height:1.45;margin-top:24px;max-width:44ch}
+.scheda{background:var(--scuro);color:var(--chiaro);border-radius:6px;padding:24px 28px;font-size:17px;line-height:1.4}
+.scheda h2{font-size:24px;letter-spacing:-.015em;margin-bottom:14px}
+.scheda dl{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.scheda dl div:nth-child(odd){padding-right:32px}
+.scheda dl div:nth-child(n+3){border-top:2px solid;margin-top:18px;padding-top:16px}
+.scheda dt{font-weight:800}
+
+/* Le tre fasi sono tre fermate della stessa linea */
+.fasi{position:relative;list-style:none;padding-top:calc(var(--anello) + 24px);margin-top:32px}
+.fasi li{position:relative;display:grid;grid-template-rows:subgrid;grid-row:span 3;row-gap:0}
+.fasi li::before{content:"";position:absolute;top:calc(-24px - var(--anello));left:0;width:var(--anello);height:var(--anello);border-radius:50%;border:12px solid var(--testo);background:var(--fondo);z-index:1}
+.fasi li:not(:last-child)::after{content:"";position:absolute;height:var(--linea);top:calc(-24px - (var(--anello) + var(--linea))/2);left:0;right:calc(-1*var(--salto) - 1px);background:var(--testo)}
+.fasi li:first-child::after{left:-50vw}
+.fasi li:last-child::before{background:var(--testo)}
+.fasi p{margin:6px 0 18px}
+
+.passi{padding-left:1.3em;margin-top:28px}
+.passi li+li{margin-top:12px}
+.passi li::marker{font-weight:800}
+.fisso{position:sticky;top:48px}
+.stacco{margin-top:28px}
+
+.colori{display:grid;grid-template-columns:repeat(4,1fr);margin:32px 0;border-radius:6px;overflow:hidden;border:1px solid var(--scuro)}
+.colori span{padding:84px 14px 14px;font-size:15px;line-height:1.35;color:var(--scuro)}
+
+/* Tutti i formati hanno la stessa altezza; la pagina mobile è divisa in tre parti */
+.formati{--stretto:clamp(8px,1vw,16px);display:flex;gap:clamp(12px,1.7vw,28px);margin-top:48px;align-items:flex-end}
+.formati figure{flex:var(--r) 1 0}
+.formati figcaption{font-weight:800;margin-bottom:12px}
+.formati a{display:flex;gap:var(--stretto)}
+.formati .mobile{flex-basis:calc(2*var(--stretto))}
+.mobile img{flex:1 1 0;aspect-ratio:390/1652;object-fit:cover}
+
+.pagine{margin-top:48px}
+.pagine figure{display:grid;grid-template-rows:subgrid;grid-row:span 2;gap:18px}
+.pagine figcaption p{margin-top:6px}
+
+.competenze{margin-top:clamp(48px,6vw,96px);padding-top:clamp(48px,6vw,96px);border-top:2px solid}
+.competenze dl{display:grid;gap:24px}
+.competenze dt{font-weight:800;font-size:clamp(20px,1.6vw,23px);line-height:1.25}
+.competenze dd{max-width:60ch;margin-top:4px}
+.chiusura .pagina{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap}
+.azione{display:inline-block;background:var(--testo);color:var(--fondo);font-weight:800;text-decoration:none;padding:13px 24px;border-radius:4px;margin-top:20px}
+.azione:hover{text-decoration:underline}
+footer{background:var(--scuro);color:var(--chiaro);font-size:15px;padding:24px 0}
+
+@media(max-width:1100px){:root{--linea:16px;--anello:44px}.fasi li::before{border-width:10px}}
+@media(max-width:820px){
+  :root{--linea:10px;--anello:32px}
+  body{font-size:17px}
+  .due,.tre,.apertura{grid-template-columns:1fr}
+  .fasi{padding:0 0 0 44px;gap:56px}
+  .fasi li:not(:last-child)::after{width:var(--linea);height:auto;left:calc(-44px + (var(--anello) - var(--linea))/2);right:auto;top:10px;bottom:-60px}
+  .fasi li::before{top:-2px;left:-44px;border-width:7px}
+  .fasi li{display:block}
+  .scheda{padding:22px}
+  .scheda dl div:nth-child(odd){padding-right:20px}
+  .fisso{position:static}
+  .colori{grid-template-columns:1fr 1fr}
+  .colori span{padding-top:56px}
+  .formati{flex-wrap:wrap;row-gap:32px}
+  .formati .mobile{flex-basis:100%}
+  .pagine{gap:56px}
+  .pagine figure{display:block}
+  .pagine figcaption{margin-bottom:16px}
+}
+@media(max-width:480px){
+  .scheda dl{grid-template-columns:1fr;row-gap:14px}
+  .scheda dl div:nth-child(3){margin-top:4px}
+  .scheda dl div:nth-child(4){border:0;margin:0;padding:0}
+}
