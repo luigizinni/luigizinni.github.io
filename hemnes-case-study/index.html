@@ -27,6 +27,7 @@
 .chiara{--fondo:#f5f5ed;--testo:#393230}
 .legno{--fondo:#dcc3a5;--testo:#393230}
 .nota{margin-top:14px;font-size:15px}
+.competenze .plugin{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
 </style>
 </head>
 <body>
@@ -34,16 +35,16 @@
 <nav class="nav" aria-label="Navigazione"><a href="../index.html">Tutti i progetti</a><a href="../index.html#contatti">Contatti</a></nav>
 <div class="apertura">
 <div>
-<h1>Hemnes, un sito per un solo prodotto</h1>
-<p>Progettazione di un sito dedicato a un mobile IKEA per desktop, tablet e mobile, e sviluppo in WordPress.</p>
+<h1>Hemnes, un sito dedicato a un mobile IKEA</h1>
+<p>Un sito per desktop, tablet e mobile, progettato in Figma e sviluppato in WordPress.</p>
 </div>
 <div class="scheda">
 <h2>Il mio ruolo</h2>
 <dl>
 <div><dt>In gruppo</dt><dd>Schizzi, wireframe e mockup delle pagine desktop, in un team di 3 persone.</dd></div>
 <div><dt>In autonomia</dt><dd>Versioni tablet e mobile, animazioni in Figma e sviluppo del sito in WordPress.</dd></div>
-<div><dt>Contesto</dt><dd>Progetto universitario, primo anno di TTC, Università di Milano-Bicocca, 2025/26</dd></div>
-<div><dt>Strumenti</dt><dd>Figma, WordPress, Elementor, FileZilla</dd></div>
+<div><dt>Contesto</dt><dd>Corso di Teorie e Persone nel Web, TTC, Università di Milano-Bicocca, 2025/26</dd></div>
+<div><dt>Strumenti</dt><dd>Figma, WordPress, Elementor, JavaScript, FileZilla</dd></div>
 </dl>
 </div>
 </div>
@@ -52,13 +53,13 @@
 <main>
 <section class="banda scura" style="padding-top:clamp(40px,4vw,64px)"><div class="pagina">
 <h2>Dallo schizzo al mockup</h2>
-<p style="margin-top:12px;max-width:none">Ogni pagina è passata per tre fasi. Qui la pagina News.</p>
+<p style="margin-top:12px;max-width:none">Abbiamo progettato ogni pagina in tre fasi. Come esempio c’è la pagina News.</p>
 <ol class="tre fasi">
-<li><h3>Schizzo</h3><p>Sei articoli su tre colonne, con le correzioni in rosso.</p>
+<li><h3>Schizzo</h3><p>Siamo partiti da sei articoli su tre colonne. In rosso ci sono le nostre correzioni.</p>
 <a href="img/news-schizzo.webp"><img src="img/news-schizzo.webp" width="1335" height="1600" alt="Schizzo a mano della pagina News, con sei articoli su tre colonne e correzioni in rosso"></a></li>
-<li><h3>Wireframe</h3><p>Gli articoli passano a due colonne. Ogni anteprima ha un’immagine più grande e spazio per il testo.</p>
+<li><h3>Wireframe</h3><p>Siamo passati a due colonne, per dare più spazio alle immagini e al testo di anteprima.</p>
 <a href="img/news-wireframe.webp"><img src="img/news-wireframe.webp" width="1241" height="2200" alt="Wireframe della pagina News, con sei articoli su due colonne"></a></li>
-<li><h3>Mockup</h3><p>La griglia resta la stessa. Data, luogo, titolo e anteprima hanno pesi diversi, per scorrere gli articoli a colpo d’occhio.</p>
+<li><h3>Mockup</h3><p>Abbiamo mantenuto la griglia e lavorato sulla gerarchia, così data, luogo, titolo e anteprima si distinguono a colpo d’occhio.</p>
 <a href="img/p-news.webp"><img src="img/p-news.webp" width="1438" height="3158" alt="Mockup della pagina News, con immagini, date, titoli e anteprime"></a></li>
 </ol>
 </div></section>
@@ -66,16 +67,16 @@
 <section class="banda chiara"><div class="pagina due" style="align-items:center">
 <div>
 <h2>I colori vengono dal mobile</h2>
-<p>Siamo partiti da tre parole: natura, modernità, calore domestico. La palette riprende le tre finiture del mobile e il legno dei ripiani, così il sito e il prodotto hanno la stessa identità.</p>
+<p>Siamo partiti da tre parole chiave: natura, modernità e calore domestico. Per la palette abbiamo ripreso le tre finiture del mobile e il legno dei ripiani, così il sito richiama il prodotto.</p>
 <div class="colori"><span style="background:#f5f5ed">Bianco panna<br>#F5F5ED</span><span style="background:#97ab9c">Verde salvia<br>#97AB9C</span><span style="background:#393230;color:#f5f5ed">Grigio carbone<br>#393230</span><span style="background:#c89e73">Nocciola<br>#C89E73</span></div>
-<p>Il nocciola è il colore dei pulsanti: l’azione principale si riconosce allo stesso modo in tutte le pagine. Pulsanti, card, selettori e accordion sono componenti Figma con i loro stati.</p>
+<p>Abbiamo usato il nocciola per i pulsanti, in modo che l’azione principale si riconosca in ogni pagina. In Figma abbiamo creato i componenti per pulsanti, card, selettori e accordion, ognuno con i propri stati.</p>
 </div>
 <img loading="lazy" src="img/moodboard.webp" width="500" height="500" alt="Moodboard con materiali, tessuti e interni verdi e in legno">
 </div></section>
 
 <section class="banda scura"><div class="pagina">
 <h2>Da desktop a tablet e mobile</h2>
-<p>Partendo dalle pagine desktop ho progettato tutte le versioni per tablet e mobile. L’ordine dei contenuti non cambia: il menu si chiude in un’icona e su mobile testi, immagini e misure si dispongono in una sola colonna. Il pulsante d’acquisto occupa tutta la larghezza del riquadro del prezzo.</p>
+<p>Partendo dalle pagine desktop ho progettato le versioni tablet e mobile, mantenendo lo stesso ordine dei contenuti. Il menu si chiude in un’icona e su mobile testi, immagini e misure passano su una sola colonna. Il pulsante d’acquisto si allarga a tutto il riquadro del prezzo.</p>
 <div class="formati con-telefono">
 <figure style="--r:3.343"><figcaption>Desktop</figcaption><a href="img/p-prodotto.webp"><img loading="lazy" src="img/p-prodotto.webp" width="1438" height="4301" alt="Pagina Prodotto su desktop, intera"></a></figure>
 <figure style="--r:2.224"><figcaption>Tablet</figcaption><a href="img/prodotto-tablet.webp"><img loading="lazy" src="img/prodotto-tablet.webp" width="1024" height="4604" alt="Pagina Prodotto su tablet, intera"></a></figure>
@@ -86,7 +87,7 @@
 <section class="banda legno"><div class="pagina due">
 <div class="fisso">
 <h2>Componi tu</h2>
-<p>La parete Hemnes è modulare: vetrine e librerie si combinano in numero e colore. Questa pagina guida la configurazione, con una sola decisione alla volta:</p>
+<p>La parete Hemnes è modulare: si possono combinare vetrine e librerie, scegliendone numero e colore. Abbiamo diviso la configurazione in passaggi, con una sola scelta alla volta:</p>
 <ol class="passi">
 <li>Il layout, standard o personalizzato.</li>
 <li>Il numero di vetrine e librerie.</li>
@@ -99,7 +100,7 @@
 
 <section class="banda scura"><div class="pagina">
 <h2>Le altre pagine</h2>
-<p>Il sito ha sette pagine: oltre a News, con la pagina dell’articolo, Componi tu e Prodotto, ci sono Home, Promozioni e Contatti.</p>
+<p>Il sito ha sette pagine in tutto. Oltre a quelle già viste e alla pagina del singolo articolo, abbiamo progettato Home, Promozioni e Contatti.</p>
 <div class="tre pagine">
 <figure><figcaption><h3>Home</h3><p>Presenta il mobile, i suoi quattro punti di forza e l’offerta in corso.</p></figcaption><a href="img/p-home.webp"><img loading="lazy" src="img/p-home.webp" width="1438" height="4401" alt="Pagina Home su desktop, intera"></a></figure>
 <figure><figcaption><h3>Promozioni</h3><p>Raccoglie gli sconti attivi, con il tempo che resta.</p></figcaption><a href="img/p-promozioni.webp"><img loading="lazy" src="img/p-promozioni.webp" width="1438" height="3336" alt="Pagina Promozioni su desktop, intera"></a></figure>
@@ -111,12 +112,30 @@
 <div class="due">
 <h2>Dal mockup al sito</h2>
 <div>
-<p>Ho sviluppato il sito in WordPress con Elementor e PRO Elements, partendo dai mockup. Dove i blocchi pronti non bastavano ho aggiunto personalizzazioni in HTML e CSS.</p>
-<p>Ho poi configurato i moduli di contatto (Contact Form 7), la SEO (Yoast SEO), la cache (WP Fastest Cache), la sicurezza (Wordfence Security) e i backup (Duplicator).</p>
-<p>Dopo lo sviluppo in locale ho trasferito il sito online con FileZilla, su un indirizzo fornito dal docente.</p>
+<p>Ho sviluppato il sito in WordPress a partire dai mockup, aggiungendo HTML, CSS e JavaScript dove i blocchi disponibili non bastavano.</p>
+<p>Ho lavorato prima in locale, poi ho fatto il deployment con FileZilla sul server messo a disposizione dal docente.</p>
 <a class="azione" href="https://gruppo1.cloud.unimib.it">Visita il sito</a>
 <p class="nota">Il server è dell’università e usa un certificato interno: il browser può mostrare un avviso prima di aprirlo.</p>
 </div>
+</div>
+<div class="due competenze">
+<h2>Plugin utilizzati</h2>
+<dl class="plugin">
+<div><dt>Elementor e PRO Elements</dt><dd>Costruzione e impaginazione delle pagine.</dd></div>
+<div><dt>Contact Form 7</dt><dd>Moduli di contatto.</dd></div>
+<div><dt>Yoast SEO</dt><dd>Ottimizzazione per i motori di ricerca.</dd></div>
+<div><dt>WP Fastest Cache</dt><dd>Cache delle pagine.</dd></div>
+<div><dt>Wordfence Security</dt><dd>Sicurezza del sito.</dd></div>
+<div><dt>Duplicator</dt><dd>Backup.</dd></div>
+</dl>
+</div>
+<div class="due competenze">
+<h2>Le difficoltà incontrate</h2>
+<dl>
+<div><dt>Il primo approccio alla progettazione</dt><dd>Hemnes è stato il mio primo progetto UX/UI. Ho dovuto capire come funzionano le griglie, come costruire una gerarchia tra i contenuti e come usare i colori.</dd></div>
+<div><dt>Componi tu in WordPress</dt><dd>La pagina deve aggiornarsi a ogni scelta, per esempio quando si preme il più per aggiungere un pezzo. WordPress non gestisce bene questo tipo di interazione, quindi ho aggiunto molto codice JavaScript.</dd></div>
+<div><dt>La fedeltà al design</dt><dd>Volevo che il sito fosse identico ai mockup in Figma. Ho usato Elementor perché lascia più libertà nell’impaginazione, ma è rimasta una delle parti più impegnative.</dd></div>
+</dl>
 </div>
 <div class="due competenze">
 <h2>Competenze acquisite</h2>
@@ -125,7 +144,7 @@
 <div><dt>Design responsive</dt><dd>Adattamento delle pagine desktop a tablet e mobile.</dd></div>
 <div><dt>Identità visiva</dt><dd>Moodboard, palette e tipografia a partire dal prodotto.</dd></div>
 <div><dt>Figma</dt><dd>Componenti con stati e animazioni.</dd></div>
-<div><dt>Sviluppo in WordPress</dt><dd>Realizzazione del sito dai mockup con Elementor, HTML e CSS, e pubblicazione online.</dd></div>
+<div><dt>Sviluppo in WordPress</dt><dd>Realizzazione del sito dai mockup con Elementor, HTML, CSS e JavaScript, e pubblicazione online.</dd></div>
 <div><dt>Lavoro di gruppo</dt><dd>Progettazione condivisa delle pagine desktop in un team di tre persone.</dd></div>
 </dl>
 </div>

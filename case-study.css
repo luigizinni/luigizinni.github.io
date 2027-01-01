@@ -59,13 +59,12 @@ a:hover{text-decoration-thickness:4px}
 .colori span{padding:84px 14px 14px;font-size:15px;line-height:1.35;color:var(--scuro)}
 
 /* I formati hanno la stessa altezza */
-.formati{--stretto:clamp(8px,1vw,16px);display:flex;gap:clamp(12px,1.7vw,28px);margin-top:48px;align-items:flex-end}
+.formati{display:flex;gap:clamp(12px,1.7vw,28px);margin-top:48px;align-items:flex-end}
 .formati figure{flex:var(--r) 1 0}
 .formati figcaption{font-weight:800;margin-bottom:12px}
-.formati a{display:flex;gap:var(--stretto)}
-.mobile img{flex:1 1 0;aspect-ratio:390/1652;object-fit:cover}
+.formati a{display:flex}
 
-/* La pagina mobile scorre dentro uno schermo che resta in vista accanto alle altre */
+/* Standard per le pagine mobile lunghe: sempre intere, da scorrere dentro il telefono. Mai divise in parti affiancate */
 .con-telefono{gap:clamp(20px,3vw,48px);align-items:flex-start}
 .formati .telefono{flex:0 0 clamp(290px,26vw,390px);position:sticky;top:32px}
 .schermo{height:min(100vh - 120px,780px);overflow-y:auto;border:10px solid #14110f;border-radius:36px;background:#f5f5ed;scrollbar-width:thin;scrollbar-color:#8b8580 transparent}

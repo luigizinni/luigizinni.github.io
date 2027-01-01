@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Agenti AI per le decisioni cliniche, case study di Luigi Zinni</title>
+<title>Sistema multi-agente per le decisioni cliniche, case study di Luigi Zinni</title>
 <meta name="description" content="Stage e tesi in Informatica: progettazione e sviluppo di un prototipo che applica le linee guida di cardiologia a un caso clinico e ne mostra anche le obiezioni.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="it_IT">
-<meta property="og:title" content="Agenti AI per le decisioni cliniche, case study di Luigi Zinni">
+<meta property="og:title" content="Sistema multi-agente per le decisioni cliniche, case study di Luigi Zinni">
 <meta property="og:description" content="Stage e tesi in Informatica: progettazione e sviluppo di un prototipo che applica le linee guida di cardiologia a un caso clinico e ne mostra anche le obiezioni.">
 <meta property="og:url" content="https://luigizinni.github.io/stage-case-study/">
 <meta property="og:image" content="https://luigizinni.github.io/stage-case-study/img/anteprima.jpg">
@@ -51,14 +51,14 @@ body{color:#fff}
 <nav class="nav" aria-label="Navigazione"><a href="../index.html">Tutti i progetti</a><a href="../index.html#contatti">Contatti</a></nav>
 <div class="apertura">
 <div>
-<h1>Agenti AI per le decisioni cliniche</h1>
-<p>Un prototipo che applica le linee guida di cardiologia al caso di un paziente e propone una raccomandazione insieme alle obiezioni.</p>
+<h1>Sistema <span style="white-space:nowrap">multi-agente</span> per le decisioni cliniche</h1>
+<p>Un sistema multi-agente basato su LLM, sviluppato in Python con AutoGen. Applica le linee guida di cardiologia al caso di un paziente e propone una raccomandazione, insieme alle possibili obiezioni.</p>
 </div>
 <div class="scheda">
 <h2>Il mio ruolo</h2>
 <dl>
 <div><dt>In autonomia</dt><dd>Requisiti, scelta delle tecnologie, progettazione e sviluppo del sistema e dell’interfaccia web.</dd></div>
-<div><dt>Contesto</dt><dd>Stage e tesi della laurea triennale in Informatica, Università di Milano-Bicocca</dd></div>
+<div><dt>Contesto</dt><dd>Progetto di stage e tesi della laurea triennale in Informatica, Università di Milano-Bicocca: “Analisi e progettazione di un sistema multi-agente LLM-based per il decision-making in ambito clinico”</dd></div>
 <div><dt>Periodo</dt><dd>Stage da marzo a giugno 2025, laurea a luglio 2025</dd></div>
 <div><dt>Strumenti</dt><dd>Python, AutoGen, Gradio, LM Studio</dd></div>
 </dl>
@@ -74,14 +74,14 @@ body{color:#fff}
 <section class="banda chiara"><div class="pagina due">
 <h2>Un consiglio va anche messo in discussione</h2>
 <div>
-<p>Un sistema di AI può sembrare sicuro anche quando sbaglia. In medicina serve capire da dove arriva un consiglio e quali dubbi lo accompagnano, per decidere se fidarsi.</p>
-<p>Il prototipo è pensato come supporto a un team di cardiologia, per una sola patologia: la stenosi aortica. La decisione resta al medico.</p>
+<p>Un LLM può sembrare sicuro anche quando sbaglia. In medicina, però, bisogna sapere da dove arriva un consiglio e quali dubbi lascia aperti, per decidere se fidarsi.</p>
+<p>Per questo ho progettato un sistema multi-agente, in cui a ogni agente che propone ne corrisponde uno che solleva obiezioni. L’ho pensato come supporto per un team di cardiologia, concentrandomi su una sola patologia: la stenosi aortica. La decisione resta al medico.</p>
 </div>
 </div></section>
 
 <section class="banda scura"><div class="pagina">
 <h2>Dal caso clinico alla raccomandazione</h2>
-<p>Due squadre analizzano lo stesso paziente, ognuna con le proprie linee guida.</p>
+<p>Ho realizzato gli agenti con AutoGen, un framework per sistemi multi-agente, e li ho divisi in due squadre. Ogni squadra ha un esperto e un avvocato del diavolo, e analizza lo stesso paziente con le proprie linee guida.</p>
 <div class="percorso"><svg class="largo" viewBox="0 0 1200 400" role="img" aria-label="Il caso clinico va a due squadre. In ognuna lavorano un esperto e un avvocato del diavolo. I risultati confluiscono nella classifica e poi nella decisione."><path stroke="#fbf6f4" stroke-width="18" fill="none" stroke-linejoin="round" d="M34 200H150L240 90H770L860 200H1130M150 200L240 310H770L860 200"/><circle cx="34" cy="200" r="20" fill="#3a1420" stroke="#fbf6f4" stroke-width="12"/><text x="8" y="256" font-size="22" font-weight="800" text-anchor="start" fill="#fbf6f4">Caso clinico</text><circle cx="300" cy="90" r="20" fill="#3a1420" stroke="#fbf6f4" stroke-width="12"/><circle cx="500" cy="90" r="20" fill="#3a1420" stroke="#fbf6f4" stroke-width="12"/><text x="274" y="48" font-size="18" font-weight="500" text-anchor="start" fill="#fbf6f4">Squadra 1</text><text x="274" y="148" font-size="22" font-weight="800" text-anchor="start" fill="#fbf6f4">Esperto</text><text x="474" y="148" font-size="22" font-weight="800" text-anchor="start" fill="#fbf6f4">Avvocato del diavolo</text><circle cx="300" cy="310" r="20" fill="#3a1420" stroke="#fbf6f4" stroke-width="12"/><circle cx="500" cy="310" r="20" fill="#3a1420" stroke="#fbf6f4" stroke-width="12"/><text x="274" y="268" font-size="18" font-weight="500" text-anchor="start" fill="#fbf6f4">Squadra 2</text><text x="274" y="368" font-size="22" font-weight="800" text-anchor="start" fill="#fbf6f4">Esperto</text><text x="474" y="368" font-size="22" font-weight="800" text-anchor="start" fill="#fbf6f4">Avvocato del diavolo</text><circle cx="930" cy="200" r="20" fill="#3a1420" stroke="#fbf6f4" stroke-width="12"/><text x="904" y="256" font-size="22" font-weight="800" text-anchor="start" fill="#fbf6f4">Classifica</text><circle cx="1130" cy="200" r="20" fill="#fbf6f4" stroke="#fbf6f4" stroke-width="12"/><text x="1192" y="256" font-size="22" font-weight="800" text-anchor="end" fill="#fbf6f4">Decisione</text></svg><svg class="stretto" viewBox="0 0 360 640" role="img" aria-label="Il caso clinico va a due squadre. In ognuna lavorano un esperto e un avvocato del diavolo. I risultati confluiscono nella classifica e poi nella decisione."><path stroke="#fbf6f4" stroke-width="12" fill="none" stroke-linejoin="round" d="M135 30V90L50 150V370L135 440V600M135 90L220 150V370L135 440"/><circle cx="135" cy="30" r="14" fill="#3a1420" stroke="#fbf6f4" stroke-width="12"/><text x="167" y="37" font-size="19" font-weight="800" text-anchor="start" fill="#fbf6f4">Caso clinico</text><circle cx="50" cy="190" r="14" fill="#3a1420" stroke="#fbf6f4" stroke-width="12"/><circle cx="50" cy="310" r="14" fill="#3a1420" stroke="#fbf6f4" stroke-width="12"/><text x="78" y="176" font-size="15" font-weight="500" text-anchor="start" fill="#fbf6f4">Squadra 1</text><text x="78" y="198" font-size="18" font-weight="800" text-anchor="start" fill="#fbf6f4">Esperto</text><text x="78" y="306" font-size="18" font-weight="800" text-anchor="start" fill="#fbf6f4">Avvocato</text><text x="78" y="327" font-size="18" font-weight="800" text-anchor="start" fill="#fbf6f4">del diavolo</text><circle cx="220" cy="190" r="14" fill="#3a1420" stroke="#fbf6f4" stroke-width="12"/><circle cx="220" cy="310" r="14" fill="#3a1420" stroke="#fbf6f4" stroke-width="12"/><text x="248" y="176" font-size="15" font-weight="500" text-anchor="start" fill="#fbf6f4">Squadra 2</text><text x="248" y="198" font-size="18" font-weight="800" text-anchor="start" fill="#fbf6f4">Esperto</text><text x="248" y="306" font-size="18" font-weight="800" text-anchor="start" fill="#fbf6f4">Avvocato</text><text x="248" y="327" font-size="18" font-weight="800" text-anchor="start" fill="#fbf6f4">del diavolo</text><circle cx="135" cy="490" r="14" fill="#3a1420" stroke="#fbf6f4" stroke-width="12"/><text x="167" y="497" font-size="19" font-weight="800" text-anchor="start" fill="#fbf6f4">Classifica</text><circle cx="135" cy="600" r="14" fill="#fbf6f4" stroke="#fbf6f4" stroke-width="12"/><text x="167" y="607" font-size="19" font-weight="800" text-anchor="start" fill="#fbf6f4">Decisione</text></svg></div>
 <div class="quattro">
 <div><h3>Esperto</h3><p>Valuta quali linee guida si applicano al paziente e spiega perché.</p></div>
@@ -89,12 +89,13 @@ body{color:#fff}
 <div><h3>Classifica</h3><p>Ordina le linee guida delle due squadre con un punteggio calcolato.</p></div>
 <div><h3>Decisione</h3><p>Riporta la prima in classifica insieme alle obiezioni che la riguardano.</p></div>
 </div>
+<p class="stacco">Ho usato due LLM diversi in base al compito: MedGemma, specializzato in ambito medico, per gli esperti e gli avvocati del diavolo, e Mistral 7B, più generale, per coordinare il processo e riportare la decisione.</p>
 </div></section>
 
 <section class="banda chiara"><div class="pagina due">
 <div>
 <h2>Una classifica che si può verificare</h2>
-<p>Il punteggio non è affidato al giudizio dell’AI: lo calcola una formula, con quattro criteri e pesi stabiliti in anticipo. A parità di dati, il calcolo dà sempre lo stesso risultato.</p>
+<p>Non volevo che il punteggio dipendesse dalla risposta di un LLM, quindi lo calcola una formula, con quattro criteri e pesi stabiliti in anticipo. A parità di dati, il calcolo dà sempre lo stesso risultato.</p>
 </div>
 <ul class="pesi">
 <li style="--v:30"><span>Forza della raccomandazione</span><b>30%</b><p>Quanto è netto il beneficio atteso.</p></li>
@@ -106,36 +107,36 @@ body{color:#fff}
 
 <section class="banda"><div class="pagina">
 <h2>Le scelte dell’interfaccia</h2>
-<p>Il sistema funzionava solo da terminale. L’interfaccia web lo rende utilizzabile senza conoscere il codice.</p>
+<p>All’inizio il sistema funzionava solo da terminale. Ho aggiunto un’interfaccia web con Gradio, per renderlo utilizzabile anche da chi non conosce il codice.</p>
 <div class="scelte">
-<div><h3>Caso e risultato affiancati</h3><p>Il testo del paziente resta visibile mentre si legge la raccomandazione.</p></div>
-<div><h3>Prima la sintesi, poi i dettagli</h3><p>Il dialogo completo tra gli agenti e la classifica si aprono solo su richiesta.</p></div>
-<div><h3>Linee guida modificabili</h3><p>Una seconda scheda mostra le linee guida assegnate alle due squadre e permette di cambiarle.</p></div>
-<div><h3>Attese ed errori</h3><p>Durante l’analisi il pulsante si disattiva. Se il caso manca o le linee guida hanno un errore, un messaggio lo spiega.</p></div>
+<div><h3>Caso e risultato affiancati</h3><p>Ho tenuto visibile il testo del paziente mentre si legge la raccomandazione.</p></div>
+<div><h3>Prima la sintesi, poi i dettagli</h3><p>Il dialogo completo tra gli agenti e la classifica si aprono solo su richiesta, per aiutare chi legge a capire quando fidarsi del consiglio e quando no.</p></div>
+<div><h3>Linee guida modificabili</h3><p>In una seconda scheda si possono vedere e cambiare le linee guida assegnate alle due squadre.</p></div>
+<div><h3>Attese ed errori</h3><p>Durante l’analisi il pulsante si disattiva. Se manca il caso o c’è un errore nelle linee guida, un messaggio lo spiega.</p></div>
 </div>
 </div></section>
 
 <section class="banda chiara"><div class="pagina">
 <h2>Dallo studio al prototipo</h2>
 <ol class="tre fasi">
-<li><h3>Studio e confronto</h3><p>Ricerca sui sistemi con più agenti e confronto di nove strumenti per realizzarli. La scelta è caduta su AutoGen, per la flessibilità e la documentazione.</p></li>
-<li><h3>Requisiti</h3><p>Funzioni ordinate per priorità con il metodo MoSCoW. Tra quelle indispensabili c’era la trasparenza del dialogo tra gli agenti.</p></li>
-<li><h3>Sviluppo</h3><p>Prima il sistema da terminale, provato e corretto più volte, poi l’interfaccia web. I modelli funzionano in locale con LM Studio, quindi il caso clinico non viene inviato a servizi esterni.</p></li>
+<li><h3>Studio e confronto</h3><p>Ho studiato i sistemi multi-agente e confrontato nove strumenti per realizzarli. Ho scelto AutoGen per la flessibilità e la documentazione.</p></li>
+<li><h3>Requisiti</h3><p>Ho ordinato le funzioni per priorità con il metodo MoSCoW. Tra quelle indispensabili c’erano la trasparenza del dialogo tra gli agenti e una struttura modulare, che permette di aggiungere altre squadre e linee guida.</p></li>
+<li><h3>Sviluppo</h3><p>Ho sviluppato in Python prima il sistema da terminale, provato e corretto più volte, poi l’interfaccia web. Gli LLM funzionano in locale con LM Studio, quindi il caso clinico non viene inviato a servizi esterni.</p></li>
 </ol>
 </div></section>
 
 <section class="banda"><div class="pagina">
 <div class="due">
 <h2>Risultato e sviluppi</h2>
-<div><p>Il prototipo è funzionante ed è stato presentato nella tesi di laurea. È un progetto di ricerca, non uno strumento per decidere cure reali.</p><p>Tra gli sviluppi ci sono i pesi della classifica regolabili dal medico, il caricamento di referti e l’inserimento dei valori degli esami in campi dedicati.</p></div>
+<div><p>Il prototipo funziona e l’ho presentato nella tesi di laurea. È un progetto di ricerca, non uno strumento per decidere cure reali.</p><p>Tra i possibili sviluppi ci sono i pesi della classifica regolabili dal medico, il caricamento di referti e campi dedicati per i valori degli esami.</p></div>
 </div>
 <div class="due competenze">
 <h2>Competenze acquisite</h2>
 <dl>
 <div><dt>Analisi dei requisiti</dt><dd>Raccolta e priorità con il metodo MoSCoW.</dd></div>
-<div><dt>Progettazione di sistemi con AI</dt><dd>Ruoli, istruzioni e collaborazione tra più agenti.</dd></div>
+<div><dt>Progettazione di sistemi multi-agente</dt><dd>Ruoli, istruzioni e collaborazione tra agenti basati su LLM, con AutoGen.</dd></div>
 <div><dt>Trasparenza dell’AI</dt><dd>Risultati accompagnati da motivazioni, obiezioni e criteri di calcolo.</dd></div>
-<div><dt>Sviluppo in Python</dt><dd>Codice modulare, modelli in locale con LM Studio e versioni gestite con Git.</dd></div>
+<div><dt>Sviluppo in Python</dt><dd>Codice modulare, LLM in locale con LM Studio e versioni gestite con Git.</dd></div>
 <div><dt>Interfacce per sistemi complessi</dt><dd>Sintesi in primo piano e dettagli su richiesta.</dd></div>
 </dl>
 </div>
